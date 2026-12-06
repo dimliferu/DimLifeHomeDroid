@@ -110,6 +110,19 @@ test("Russian plurals preserve arguments in the forms the locale uses", () => {
   assertPluralCatalog(catalog(read(EN)).plurals, catalog(read(RU)).plurals, "ru");
 });
 
+test("Russian app catalogue descriptions are wired into both app and dashboard", () => {
+  const ids = ["jellyfin", "qbittorrent", "aria2", "prowlarr", "radarr", "sonarr", "seerr", "homeassistant", "immich", "adguard", "stalwart", "syncthing", "vaultwarden"];
+  const activity = read(path.join(root, "app/src/main/java/dev/homedroid/AppsActivity.kt"));
+  const dashboard = read(path.join(root, "app/src/main/assets/dashboard.html"));
+  const russian = read(RU);
+  for (const id of ids) {
+    assert.ok(russian.includes(`name="apps_${id}_description"`), `missing Russian description for ${id}`);
+    assert.ok(activity.includes(`R.string.apps_${id}_description`), `Android app library does not use localized description for ${id}`);
+    assert.match(dashboard, new RegExp(`\\\\b${id}: \\\\{[\\\\s\\\\S]*?ru: \\\\{description:`), `dashboard has no Russian description for ${id}`);
+  }
+  assert.ok(dashboard.includes("moduleResourceCopy"), "dashboard module resource labels are not localized");
+});
+
 test("Russian Direct Share catalogue preserves every key and placeholder", () => {
   const source = read(path.join(root, "app/src/main/assets/direct-share.js"));
   const catalogue = (locale, nextLocale) => {

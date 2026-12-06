@@ -80,7 +80,7 @@ to translate it later.
   `strings.xml`, widget/manifest labels, descriptions and accessibility text; use `getString(R.string.key)`
   or `resources.getQuantityString(...)` at call sites. English is the source catalogue and fallback; a fresh app follows the system language, and Russian, English, PT-BR and Arabic are selectable.
 - Website and web UI: put copy in the surface's locale catalogue/locale route and provide the same
-  UI in English, Russian and PT-BR for any new or changed page/component. Follow the route/catalogue pattern
+  UI in English, Russian, PT-BR and Arabic for any new or changed page/component. Follow the route/catalogue pattern
   documented in `docs/i18n.md`; keep the language selector, canonical URLs and `hreflang` links in
   sync. Do not create language-specific FAQ questions as a substitute for locale selection.
 - Keep all supported catalogues in parity for keys, placeholders, plurals and accessible names;

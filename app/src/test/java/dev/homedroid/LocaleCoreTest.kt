@@ -11,6 +11,9 @@ class LocaleCoreTest {
         assertEquals(LocaleCore.SYSTEM, LocaleCore.normalize("auto"))
         assertEquals(LocaleCore.SYSTEM, LocaleCore.normalize("fr-FR"))
         assertEquals(LocaleCore.ENGLISH, LocaleCore.normalize("EN"))
+        assertEquals(LocaleCore.RUSSIAN, LocaleCore.normalize("ru"))
+        assertEquals(LocaleCore.RUSSIAN, LocaleCore.normalize("ru-RU"))
+        assertEquals(LocaleCore.RUSSIAN, LocaleCore.normalize(" русский "))
         assertEquals(LocaleCore.PORTUGUESE_BRAZIL, LocaleCore.normalize("pt_br"))
         assertEquals(LocaleCore.PORTUGUESE_BRAZIL, LocaleCore.normalize("pt-PT"))
         assertEquals(LocaleCore.ENGLISH, LocaleCore.normalize("en-US"))
@@ -28,12 +31,16 @@ class LocaleCoreTest {
         assertFalse(LocaleCore.pinned(LocaleCore.SYSTEM))
         assertEquals(LocaleCore.ENGLISH, LocaleCore.effective(LocaleCore.SYSTEM, Locale.ENGLISH))
         assertEquals(LocaleCore.ENGLISH, LocaleCore.effective(LocaleCore.SYSTEM, Locale.GERMAN))
+        assertEquals(LocaleCore.RUSSIAN, LocaleCore.effective(LocaleCore.SYSTEM, Locale.forLanguageTag("ru-RU")))
         assertEquals(LocaleCore.PORTUGUESE_BRAZIL, LocaleCore.effective(LocaleCore.SYSTEM, Locale.forLanguageTag("pt-PT")))
         assertEquals(LocaleCore.ARABIC, LocaleCore.effective(LocaleCore.SYSTEM, Locale.forLanguageTag("ar-SA")))
     }
 
     @Test fun pinnedLanguagesWin() {
         assertEquals("en", LocaleCore.tag(LocaleCore.ENGLISH))
+        assertEquals("ru", LocaleCore.tag(LocaleCore.RUSSIAN))
+        assertTrue(LocaleCore.pinned(LocaleCore.RUSSIAN))
+        assertEquals(LocaleCore.RUSSIAN, LocaleCore.effective(LocaleCore.RUSSIAN, Locale.ENGLISH))
         assertEquals("pt-BR", LocaleCore.tag(LocaleCore.PORTUGUESE_BRAZIL))
         assertTrue(LocaleCore.pinned(LocaleCore.PORTUGUESE_BRAZIL))
         assertEquals(LocaleCore.PORTUGUESE_BRAZIL, LocaleCore.effective(LocaleCore.PORTUGUESE_BRAZIL, Locale.ENGLISH))
@@ -50,6 +57,8 @@ class LocaleCoreTest {
     @Test fun onlyShippedCataloguesAreSupported() {
         assertTrue(LocaleCore.supported("en"))
         assertTrue(LocaleCore.supported("en-GB"))
+        assertTrue(LocaleCore.supported("ru"))
+        assertTrue(LocaleCore.supported("ru-RU"))
         assertTrue(LocaleCore.supported("pt"))
         assertTrue(LocaleCore.supported("pt-BR"))
         assertTrue(LocaleCore.supported("ar"))
@@ -70,7 +79,7 @@ class LocaleCoreTest {
     }
 
     @Test fun offeredKeepsAStableOrder() {
-        assertEquals(listOf(LocaleCore.SYSTEM, LocaleCore.ENGLISH, LocaleCore.PORTUGUESE_BRAZIL, LocaleCore.ARABIC), LocaleCore.offered)
+        assertEquals(listOf(LocaleCore.SYSTEM, LocaleCore.RUSSIAN, LocaleCore.ENGLISH, LocaleCore.PORTUGUESE_BRAZIL, LocaleCore.ARABIC), LocaleCore.offered)
     }
 
     @Test fun englishIsTheDefaultAndPortugueseBrazilRemainsSelectable() {
@@ -79,5 +88,6 @@ class LocaleCoreTest {
         assertTrue(LocaleCore.offered.contains(LocaleCore.PORTUGUESE_BRAZIL))
         assertTrue(LocaleCore.offered.contains(LocaleCore.ARABIC))
         assertTrue(LocaleCore.offered.contains(LocaleCore.SYSTEM))
+        assertTrue(LocaleCore.offered.contains(LocaleCore.RUSSIAN))
     }
 }

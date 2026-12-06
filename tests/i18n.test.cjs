@@ -10,6 +10,7 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const EN = path.join(root, "app/src/main/res/values/strings.xml");
 const PT = path.join(root, "app/src/main/res/values-pt-rBR/strings.xml");
+const RU = path.join(root, "app/src/main/res/values-ru/strings.xml");
 const AR = path.join(root, "app/src/main/res/values-ar/strings.xml");
 
 function read(file) {
@@ -90,6 +91,23 @@ test("Portuguese translates every English string", () => {
 
 test("Portuguese plurals preserve arguments in the forms the locale uses", () => {
   assertPluralCatalog(catalog(read(EN)).plurals, catalog(read(PT)).plurals, "pt-BR");
+});
+
+test("Russian translates every English string", () => {
+  const en = catalog(read(EN)).strings;
+  const ru = catalog(read(RU)).strings;
+  const missing = [...en.keys()].filter((k) => !ru.has(k));
+  const extra = [...ru.keys()].filter((k) => !en.has(k));
+  assert.deepEqual(missing, [], `missing ru strings: ${missing.join(", ")}`);
+  assert.deepEqual(extra, [], `unknown ru strings: ${extra.join(", ")}`);
+  for (const [key, body] of ru) {
+    assert.ok(body.trim().length > 0, `${key} is empty`);
+    assert.deepEqual(placeholders(body), placeholders(en.get(key)), `${key} changed its placeholders`);
+  }
+});
+
+test("Russian plurals preserve arguments in the forms the locale uses", () => {
+  assertPluralCatalog(catalog(read(EN)).plurals, catalog(read(RU)).plurals, "ru");
 });
 
 test("Arabic translates every English string", () => {

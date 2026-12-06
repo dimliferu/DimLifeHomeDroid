@@ -364,6 +364,7 @@
     <string name="apps_stalwart_description">خادم بريد إلكتروني خاص بك مع SMTP وIMAP وJMAP ولوحة إدارة ويب.</string>
     <string name="apps_syncthing_description">يزامن المجلدات بين هذا الهاتف وأجهزة الكمبيوتر والهواتف الأخرى مباشرةً وبشكل مشفر.</string>
     <string name="apps_vaultwarden_description">مدير كلمات مرور مستضاف ذاتيًا ومتوافق مع Bitwarden.</string>
+    <string name="apps_resource_summary">الذاكرة %1$s · المعالج %2$s</string>
     <string name="apps_search">البحث في التطبيقات</string>
     <string name="apps_no_matches">لا توجد تطبيقات مطابقة</string>
     <string name="apps_mosquitto_description">وسيط MQTT لأنظمة Home Assistant وZigbee2MQTT وأجهزة المنزل الذكي الأخرى.</string>

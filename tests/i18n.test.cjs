@@ -198,6 +198,8 @@ test("website locale routes expose a scalable language selector", () => {
     ["site/faq/index.html", 'lang="en"', 'href="/pt-br/faq/"'],
     ["site/pt-br/index.html", 'lang="pt-BR"', 'href="/"'],
     ["site/pt-br/faq/index.html", 'lang="pt-BR"', 'href="/faq/"'],
+    ["site/ru/index.html", 'lang="ru"', 'href="/"'],
+    ["site/ru/faq/index.html", 'lang="ru"', 'href="/faq/"'],
   ];
   for (const [file, language, alternate] of pages) {
     const html = read(path.join(root, file));
@@ -205,6 +207,12 @@ test("website locale routes expose a scalable language selector", () => {
     assert.match(html, /class="nav-language"/, `${file} has no language selector`);
     assert.ok(html.includes(alternate), `${file} does not link to its alternate locale`);
   }
+  const englishHome = read(path.join(root, "site/index.html"));
+  const portugueseHome = read(path.join(root, "site/pt-br/index.html"));
+  const russianHome = read(path.join(root, "site/ru/index.html"));
+  assert.ok(englishHome.includes('href="/ru/" lang="ru"'));
+  assert.ok(portugueseHome.includes('href="/ru/" lang="ru"'));
+  assert.ok(russianHome.includes("Русский"));
   const englishFaq = read(path.join(root, "site/faq/index.html"));
   const portugueseFaq = read(path.join(root, "site/pt-br/faq/index.html"));
   assert.doesNotMatch(englishFaq, /Is Homedroid available in Portuguese/i);

@@ -6,7 +6,7 @@ import java.util.Locale
  * The language preference, kept free of Android so it can be unit tested.
  *
  * "system" follows the phone (any Portuguese phone gets Brazilian Portuguese until a
- * pt-PT catalogue exists, any Arabic phone gets Arabic); "en", "pt-BR" and "ar" pin the app language. [tag] returns the
+ * pt-PT catalogue exists, any Arabic phone gets Arabic); "ru", "en", "pt-BR" and "ar" pin the app language. [tag] returns the
  * BCP-47 tag to apply, or null when the phone's own locale should be used.
  */
 object LocaleCore {

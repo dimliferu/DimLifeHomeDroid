@@ -110,6 +110,27 @@ test("Russian plurals preserve arguments in the forms the locale uses", () => {
   assertPluralCatalog(catalog(read(EN)).plurals, catalog(read(RU)).plurals, "ru");
 });
 
+test("Russian Direct Share catalogue preserves every key and placeholder", () => {
+  const source = read(path.join(root, "app/src/main/assets/direct-share.js"));
+  const catalogue = (locale, nextLocale) => {
+    const start = source.indexOf(`  ${locale}: {`);
+    const end = source.indexOf(`  ${nextLocale}: {`, start);
+    assert.ok(start >= 0 && end > start, `missing ${locale} Direct Share catalogue`);
+    const entries = new Map();
+    for (const match of source.slice(start, end).matchAll(/([A-Za-z][A-Za-z0-9]*): '((?:\\.|[^'])*)'/g)) {
+      entries.set(match[1], match[2]);
+    }
+    return entries;
+  };
+  const en = catalogue("en", "'pt-BR'");
+  const ru = catalogue("ru", "ar");
+  assert.deepEqual([...ru.keys()].sort(), [...en.keys()].sort());
+  const placeholders = (value) => (value.match(/\\{[A-Za-z]+\\}/g) || []).sort();
+  for (const [key, value] of ru) {
+    assert.deepEqual(placeholders(value), placeholders(en.get(key)), `${key} changed its placeholders`);
+  }
+});
+
 test("Arabic translates every English string", () => {
   const en = catalog(read(EN)).strings;
   const ar = catalog(read(AR)).strings;

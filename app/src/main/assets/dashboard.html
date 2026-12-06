@@ -2468,7 +2468,7 @@ function modCard(x) {
     </div>
     <div class="desc"${(x.id === 'mosquitto' || localized) ? ` lang="${locale}"` : ''}>${esc(x.id === 'mosquitto' ? copy.mosquitto : (localized?.description || x.description))}</div>
     ${chips.length ? `<div class="chips">${chips.join('')}</div>` : ''}
-    ${modResources(x.resources, x.id === 'mosquitto' ? {text: copy.mosquittoNote, locale} : localized ? {text: localized.note, locale} : null)}
+    ${modResources(x.resources, x.id === 'mosquitto' ? {text: copy.mosquittoNote, locale} : localized?.note ? {text: localized.note, locale} : null)}
     ${x.notice ? `<div class="notice">${icon('alert')}<span>${esc(x.notice)}</span></div>` : ''}
     ${x.kind === 'app' && x.installed && x.update?.status === 'error' ? `<div class="notice">${icon('alert')}<span>Couldn't check for updates: ${esc(x.update.error || 'check failed')}</span></div>` : ''}
     ${x.id === 'tailscale' && x.enabled ? tailscaleInfo(x.tailscale) : ''}
@@ -2491,11 +2491,19 @@ function modCard(x) {
     </div></div>`;
 }
 // Typical memory and CPU use (assets/resources.json): one quiet line plus what drives it.
+const moduleResourceCopy = {
+  en: {aria: 'Typical use: memory {ram}, CPU {cpu}', memory: 'Memory', cpu: 'CPU'},
+  'pt-BR': {aria: 'Uso típico: memória {ram}, CPU {cpu}', memory: 'Memória', cpu: 'CPU'},
+  ru: {aria: 'Обычная нагрузка: память {ram}, процессор {cpu}', memory: 'Память', cpu: 'ЦП'},
+  ar: {aria: 'الاستخدام المعتاد: الذاكرة {ram}، المعالج {cpu}', memory: 'الذاكرة', cpu: 'المعالج'},
+};
 function modResources(r, note = null) {
   if (!r) return '';
-  return `<div class="mod-res" aria-label="Typical use: memory ${esc(r.ram)}, CPU ${esc(r.cpu)}">
-    <span>${icon('memory')}Memory <b>${esc(r.ram)}</b></span>
-    <span>${icon('cpu')}CPU <b class="lvl ${esc(r.cpu)}">${esc(r.cpu)}</b></span>
+  const copy = moduleResourceCopy[moduleConnectionLocale()];
+  const label = copy.aria.replace('{ram}', r.ram).replace('{cpu}', r.cpu);
+  return `<div class="mod-res" aria-label="${esc(label)}">
+    <span>${icon('memory')}${copy.memory} <b>${esc(r.ram)}</b></span>
+    <span>${icon('cpu')}${copy.cpu} <b class="lvl ${esc(r.cpu)}">${esc(r.cpu)}</b></span>
     ${note ? `<small lang="${note.locale}">${esc(note.text)}</small>` : r.note ? `<small>${esc(r.note)}</small>` : ''}</div>`;
 }
 function drawModuleList() {

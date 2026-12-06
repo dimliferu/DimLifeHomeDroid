@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DimLife HomeDroid — домашний сервер из старого Android-смартфона</title>
+<meta name="description" content="Превратите старый Android-смартфон в домашний сервер: файлы, медиатека, веб-приложения, автоматизация и удалённый доступ. Без root и Termux.">
+<link rel="canonical" href="https://homedroid.seltiv.com/ru/">
+<link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/">
+<link rel="alternate" hreflang="pt-BR" href="https://homedroid.seltiv.com/pt-br/">
+<link rel="alternate" hreflang="ru" href="https://homedroid.seltiv.com/ru/">
+<link rel="alternate" hreflang="x-default" href="https://homedroid.seltiv.com/">
+<meta name="theme-color" content="#0a100f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DimLife HomeDroid">
+<meta property="og:title" content="DimLife HomeDroid — домашний сервер на Android">
+<meta property="og:description" content="Старый Android-смартфон может стать домашним сервером. Без root и Termux.">
+<meta property="og:url" content="https://homedroid.seltiv.com/ru/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+<link rel="stylesheet" href="/styles.css">
+<script src="/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+<header class="header">
+<div class="nav wrap">
+<a class="brand" href="/ru/" aria-label="DimLife HomeDroid — главная"><img src="/img/homedroid-mark.svg" width="32" height="32" alt="">DimLife HomeDroid<span class="beta">BETA</span></a>
+<nav aria-label="Основная навигация">
+<a href="/ru/faq/">Вопросы и ответы</a>
+<a href="/ru/#features">Возможности</a>
+<a href="/ru/#start">Начало работы</a>
+<details class="nav-language">
+<summary aria-label="Язык: русский">RU <span aria-hidden="true">⌄</span></summary>
+<div class="nav-language-options">
+<a href="/" lang="en">English</a>
+<a href="/pt-br/" lang="pt-BR">Português (Brasil)</a>
+<a href="/ru/" lang="ru" aria-current="page">Русский</a>
+</div>
+</details>
+<a class="nav-download" href="#start">Как начать <span aria-hidden="true">↗</span></a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="hero wrap">
+<div class="hero-copy">
+<a class="release-pill" href="https://github.com/dimliferu/DimLifeHomeDroid">Проект DimLife на GitHub <span aria-hidden="true">↗</span></a>
+<h1>Превратите старый Android-смартфон в <em>домашний сервер.</em></h1>
+<p class="lead">DimLife HomeDroid помогает использовать смартфон как компактный сервер для файлов, медиатеки, веб-приложений и домашней автоматизации. Установка через APK, управление из браузера, без root и Termux.</p>
+<div class="actions">
+<a class="button primary" href="#start">Начать работу <span aria-hidden="true">↓</span></a>
+<a class="button" href="/ru/faq/">Частые вопросы <span aria-hidden="true">↗</span></a>
+</div>
+<p class="fine">Android 9 и новее · Открытый исходный код · Без root · Без обязательного Termux</p>
+</div>
+<div class="hero-visual">
+<div class="browser-frame">
+<div class="browser-bar"><span>● ● ●</span><span>homedroid.local:8800</span><span>↗</span></div>
+<img src="/media/dashboard-overview.webp" alt="Веб-панель управления домашним сервером на Android" width="1440" height="900" fetchpriority="high">
+</div>
+<div class="phone-frame"><img src="/media/phone-overview-oled.webp" alt="Приложение HomeDroid на Android-смартфоне" width="540" height="1200" fetchpriority="high"></div>
+<div class="visual-note"><span class="status-dot"></span>Смартфон становится сервером.</div>
+</div>
+</section>
+<div class="app-strip"><div class="wrap"><span id="runs-label">СЕРВИСЫ ДЛЯ СМАРТФОНА</span>
+<ul class="app-logos" aria-labelledby="runs-label">
+<li><img src="/img/apps/jellyfin.svg" alt="Jellyfin" title="Jellyfin" width="28" height="28"></li>
+<li><img src="/img/apps/qbittorrent.svg" alt="qBittorrent" title="qBittorrent" width="28" height="28"></li>
+<li><img src="/img/apps/immich.svg" alt="Immich" title="Immich" width="28" height="28"></li>
+<li><img src="/img/apps/homeassistant.svg" alt="Home Assistant" title="Home Assistant" width="28" height="28"></li>
+<li><img src="/img/apps/adguard.svg" alt="AdGuard Home" title="AdGuard Home" width="28" height="28"></li>
+<li><img src="/img/apps/syncthing.svg" alt="Syncthing" title="Syncthing" width="28" height="28"></li>
+<li><img src="/img/apps/vaultwarden.svg" alt="Vaultwarden" title="Vaultwarden" width="28" height="28"></li>
+<li><img src="/img/apps/filex.svg" alt="filex" title="filex" width="28" height="28"></li>
+</ul></div></div>
+<section class="section wrap" id="features">
+<div class="section-head"><span class="eyebrow">ВОЗМОЖНОСТИ</span><h2>Один смартфон — много полезных служб.</h2><p class="lead">Вы сами выбираете модули и запускаете только то, что действительно нужно.</p></div>
+<div class="feature-grid">
+<article class="card"><h3>Файлы и NAS</h3><p>Хранение файлов, доступ к USB-накопителям и картам памяти, передача через браузер и SFTP.</p></article>
+<article class="card"><h3>Медиасервер</h3><p>Jellyfin для собственной медиатеки и воспроизведения на других устройствах.</p></article>
+<article class="card"><h3>Веб-приложения</h3><p>Размещение сайтов и веб-служб через встроенный Caddy.</p></article>
+<article class="card"><h3>Домашняя автоматизация</h3><p>Home Assistant, MQTT и сетевые инструменты для умного дома.</p></article>
+<article class="card"><h3>Удалённый доступ</h3><p>Подключение к смартфону через Tailscale или Cloudflare Tunnel, в том числе за CGNAT.</p></article>
+<article class="card"><h3>Управление из браузера</h3><p>Панель показывает состояние служб, журналы, файлы, настройки и доступные модули.</p></article>
+</div>
+</section>
+<section class="section wrap" id="start">
+<div class="section-head"><span class="eyebrow">НАЧАЛО РАБОТЫ</span><h2>Что понадобится.</h2></div>
+<div class="feature-grid">
+<article class="card"><h3>1. Смартфон</h3><p>Android 9 или новее. Для тяжёлых модулей, Immich и локального ИИ требуется больше памяти; предпочтителен 64-битный процессор.</p></article>
+<article class="card"><h3>2. Установка</h3><p>Установите APK и запустите сервер. Адрес локальной панели и пароль для входа отображаются в приложении.</p></article>
+<article class="card"><h3>3. Браузер</h3><p>Откройте адрес панели на устройстве в той же доверенной сети Wi-Fi и установите нужные модули.</p></article>
+</div>
+<p class="fine">Важно: это форк в процессе русификации. Собственная русифицированная сборка DimLife HomeDroid ещё не опубликована. Ссылки на исходный проект и его релизы доступны в репозитории автора.</p>
+<div class="actions"><a class="button primary" href="https://github.com/dimliferu/DimLifeHomeDroid">Открыть репозиторий DimLife <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/sudiptacmd/homedroid/releases">Исходные релизы HomeDroid <span aria-hidden="true">↗</span></a></div>
+</section>
+<section class="section wrap" id="privacy">
+<div class="section-head"><span class="eyebrow">БЕЗОПАСНОСТЬ</span><h2>Контроль остаётся у вас.</h2><p>HomeDroid работает как обычное Android-приложение. Не оставляйте смартфон с повреждённым или вздутым аккумулятором в постоянной эксплуатации. Для доступа к панели по HTTP используйте только доверенную локальную сеть; для внешнего подключения настройте защищённый туннель.</p></div>
+</section>
+<section class="section wrap article-cta">
+<h2>Нужны подробности?</h2><p>Ответы о совместимости, памяти, установке и удалённом доступе собраны в разделе вопросов.</p><a class="button primary" href="/ru/faq/">Открыть вопросы и ответы</a>
+</section>
+</main>
+<footer class="wrap">
+<div class="footer-top"><a class="brand" href="/ru/"><img src="/img/homedroid-mark.svg" width="28" height="28" alt="">DimLife HomeDroid</a><p>Форк HomeDroid от DimLife. Исходный проект создан Sudipta Goswami.</p></div>
+<nav aria-label="Навигация в подвале"><a href="/ru/">Главная</a><a href="/ru/faq/">Вопросы и ответы</a><a href="https://github.com/dimliferu/DimLifeHomeDroid">Код DimLife на GitHub</a><a href="https://github.com/sudiptacmd/homedroid">Исходный проект</a><a href="https://github.com/dimliferu/DimLifeHomeDroid/blob/main/LICENSE">Лицензия GPL-3.0</a></nav>
+<p class="fine">Русская версия сайта · DimLife HomeDroid · Проект находится в разработке</p>
+</footer>
+</body>
+</html>

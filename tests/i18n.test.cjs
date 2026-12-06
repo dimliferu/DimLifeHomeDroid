@@ -1,4 +1,4 @@
-// Localization guards: the English catalogue is the key set; Brazilian Portuguese and Arabic
+// Localization guards: the English catalogue is the key set; Russian, Brazilian Portuguese and Arabic
 // must translate every key without changing placeholders. Migrated screens must not carry
 // hardcoded UI text. See docs/i18n.md.
 "use strict";

@@ -351,6 +351,7 @@
     <string name="apps_stalwart_description">Your own email server with SMTP, IMAP, JMAP and a web admin panel.</string>
     <string name="apps_syncthing_description">Synchronizes folders between this phone, your computers and other phones directly and with encryption.</string>
     <string name="apps_vaultwarden_description">Self-hosted Bitwarden-compatible password manager.</string>
+    <string name="apps_resource_summary">Memory %1$s · CPU %2$s</string>
     <string name="apps_search">Search apps</string>
     <string name="apps_no_matches">No matching apps</string>
     <string name="apps_mosquitto_description">MQTT broker for Home Assistant, Zigbee2MQTT and other smart home devices.</string>

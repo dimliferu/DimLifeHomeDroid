@@ -82,9 +82,9 @@ class LocaleCoreTest {
         assertEquals(listOf(LocaleCore.SYSTEM, LocaleCore.RUSSIAN, LocaleCore.ENGLISH, LocaleCore.PORTUGUESE_BRAZIL, LocaleCore.ARABIC), LocaleCore.offered)
     }
 
-    @Test fun englishIsTheDefaultAndPortugueseBrazilRemainsSelectable() {
-        assertEquals(LocaleCore.ENGLISH, LocaleCore.DEFAULT)
-        assertEquals("en", LocaleCore.tag(LocaleCore.DEFAULT))
+    @Test fun systemLanguageIsTheDefaultAndAllCataloguesRemainSelectable() {
+        assertEquals(LocaleCore.SYSTEM, LocaleCore.DEFAULT)
+        assertNull(LocaleCore.tag(LocaleCore.DEFAULT))
         assertTrue(LocaleCore.offered.contains(LocaleCore.PORTUGUESE_BRAZIL))
         assertTrue(LocaleCore.offered.contains(LocaleCore.ARABIC))
         assertTrue(LocaleCore.offered.contains(LocaleCore.SYSTEM))

@@ -174,9 +174,10 @@ class AppsActivity : MobileActivity() {
         box.addView(design.text(description, TypeStyle.BodyMedium, p.onSurfaceVariant),
             design.lp(top = Space.SM))
         ModuleResources.of(this, app.id)?.let { resources ->
-            box.addView(design.text(resources.summary, TypeStyle.BodySmall, p.onSurfaceVariant).apply {
+            val summary = getString(R.string.apps_resource_summary, resources.ram, resources.cpu)
+            box.addView(design.text(summary, TypeStyle.BodySmall, p.onSurfaceVariant).apply {
                 maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END
-                tooltipText = resources.summary
+                tooltipText = summary
             }, design.lp(top = Space.XS))
         }
         val notice = design.text("", TypeStyle.BodySmall).apply {

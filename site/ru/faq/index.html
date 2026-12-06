@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вопросы и ответы о DimLife HomeDroid — сервер на Android</title>
+<meta name="description" content="Ответы о требованиях к смартфону, установке, модулях, памяти, удалённом доступе и безопасности HomeDroid.">
+<link rel="canonical" href="https://homedroid.seltiv.com/ru/faq/">
+<link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/faq/">
+<link rel="alternate" hreflang="pt-BR" href="https://homedroid.seltiv.com/pt-br/faq/">
+<link rel="alternate" hreflang="ru" href="https://homedroid.seltiv.com/ru/faq/">
+<link rel="alternate" hreflang="x-default" href="https://homedroid.seltiv.com/faq/">
+<meta name="theme-color" content="#0a100f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DimLife HomeDroid">
+<meta property="og:title" content="Вопросы и ответы о DimLife HomeDroid">
+<meta property="og:description" content="Совместимость, установка, модули и безопасность домашнего сервера на Android.">
+<meta property="og:url" content="https://homedroid.seltiv.com/ru/faq/">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+<link rel="stylesheet" href="/styles.css">
+<script src="/main.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ru","mainEntity":[
+{"@type":"Question","name":"Что такое DimLife HomeDroid?","acceptedAnswer":{"@type":"Answer","text":"Это форк открытого проекта HomeDroid, который превращает Android-смартфон в домашний сервер с веб-панелью и набором устанавливаемых модулей."}},
+{"@type":"Question","name":"Нужны ли root или Termux?","acceptedAnswer":{"@type":"Answer","text":"Нет. Исходный HomeDroid работает как обычное Android-приложение, не требует root и включает собственные инструменты для запуска модулей."}},
+{"@type":"Question","name":"Какая версия Android нужна?","acceptedAnswer":{"@type":"Answer","text":"Для исходного проекта требуется Android 9 или новее."}},
+{"@type":"Question","name":"Какие службы можно запускать?","acceptedAnswer":{"@type":"Answer","text":"В каталоге есть медиасервер, файловые инструменты, веб-хостинг, домашняя автоматизация и сетевые модули. Набор зависит от версии проекта."}},
+{"@type":"Question","name":"Как открыть веб-панель?","acceptedAnswer":{"@type":"Answer","text":"После запуска сервера приложение показывает локальный адрес панели. Откройте его в браузере устройства, подключённого к той же сети."}},
+{"@type":"Question","name":"Можно ли подключаться извне домашней сети?","acceptedAnswer":{"@type":"Answer","text":"В исходном проекте предусмотрены Tailscale и Cloudflare Tunnel. Они позволяют настроить удалённый доступ без обязательной переадресации портов на роутере."}},
+{"@type":"Question","name":"Сколько оперативной памяти нужно?","acceptedAnswer":{"@type":"Answer","text":"Зависит от модулей. Лёгкие службы требуют меньше памяти, а медиатека, обработка фотографий и локальные модели ИИ — существенно больше. Не следует считать смартфон с малым объёмом RAM универсальным сервером."}},
+{"@type":"Question","name":"Готова ли русская сборка DimLife HomeDroid?","acceptedAnswer":{"@type":"Answer","text":"Нет. Форк и русификация находятся в разработке. Русский перевод добавляется поэтапно, собственная проверенная APK-сборка ещё не опубликована."}},
+{"@type":"Question","name":"Бесплатен ли проект?","acceptedAnswer":{"@type":"Answer","text":"Исходный HomeDroid распространяется под лицензией GPL-3.0. Сторонние сервисы, домены и оборудование могут иметь собственные расходы."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+<header class="header"><div class="nav wrap">
+<a class="brand" href="/ru/"><img src="/img/homedroid-mark.svg" width="32" height="32" alt="">DimLife HomeDroid<span class="beta">BETA</span></a>
+<nav aria-label="Основная навигация"><a href="/ru/">Главная</a><a href="/ru/#features">Возможности</a><details class="nav-language"><summary aria-label="Язык: русский">RU <span aria-hidden="true">⌄</span></summary><div class="nav-language-options"><a href="/faq/" lang="en">English</a><a href="/pt-br/faq/" lang="pt-BR">Português (Brasil)</a><a href="/ru/faq/" lang="ru" aria-current="page">Русский</a></div></details><a class="nav-download" href="/ru/#start">Начало работы <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main id="main"><article class="wrap article">
+<nav class="breadcrumb" aria-label="Навигация"><a href="/ru/">DimLife HomeDroid</a><span>/</span>Вопросы и ответы</nav>
+<span class="eyebrow">DIMLIFE HOMEDROID / FAQ</span>
+<h1>Частые вопросы.</h1>
+<p class="lead">Кратко о смартфонах, установке, модулях и безопасной эксплуатации.</p>
+<h2>Совместимость и установка</h2>
+<details><summary>Что такое DimLife HomeDroid?</summary><p>Это форк открытого проекта HomeDroid. Его задача — превратить старый Android-смартфон в компактный домашний сервер, которым можно управлять через браузер. Мы сохраняем исходную функциональность и постепенно переводим интерфейс и документацию на русский язык.</p></details>
+<details><summary>Нужны ли root или Termux?</summary><p>Нет. Исходный HomeDroid работает как обычное приложение Android, не требует root и содержит собственные инструменты для запуска поддерживаемых служб.</p></details>
+<details><summary>Какая версия Android нужна?</summary><p>В исходном проекте заявлена поддержка Android 9 и новее. Совместимость конкретного устройства также зависит от архитектуры процессора, доступной памяти и ограничений производителя.</p></details>
+<details><summary>Подойдёт ли любой старый смартфон?</summary><p>Не обязательно. Для лёгких служб может хватить скромного устройства, но медиасервер, синхронизация фотографий и локальный ИИ требуют значительно больше ресурсов. Важно учитывать охлаждение, состояние аккумулятора и свободное место.</p></details>
+<h2>Службы и доступ</h2>
+<details><summary>Какие службы можно запускать?</summary><p>В каталоге исходного проекта есть файловые инструменты, медиасервер, веб-хостинг, домашняя автоматизация и сетевые модули. Вы устанавливаете только те службы, которые собираетесь использовать.</p></details>
+<details><summary>Как открыть веб-панель?</summary><p>Запустите сервер в приложении. Оно покажет локальный адрес панели и данные для входа. Откройте адрес в браузере устройства, подключённого к той же сети Wi-Fi.</p></details>
+<details><summary>Можно ли подключаться к серверу из интернета?</summary><p>В исходном проекте предусмотрены Tailscale и Cloudflare Tunnel. Они позволяют организовать удалённый доступ, в том числе при динамическом IP или CGNAT. Настраивайте только те подключения, которые вам действительно нужны.</p></details>
+<details><summary>Безопасно ли открывать панель по HTTP?</summary><p>Локальный HTTP не шифрует соединение. Используйте его только в доверенной домашней сети. Для доступа извне настройте защищённый туннель или HTTPS-прокси и используйте надёжный пароль.</p></details>
+<h2>Статус DimLife HomeDroid</h2>
+<details><summary>Готова ли русская версия APK?</summary><p>Пока нет. Форк и русификация находятся в разработке. Сейчас переводятся Android-приложение, веб-панель, модули и документация. Собственная проверенная сборка APK ещё не опубликована.</p></details>
+<details><summary>Где посмотреть исходный код?</summary><p>Репозиторий форка: <a href="https://github.com/dimliferu/DimLifeHomeDroid">dimliferu/DimLifeHomeDroid</a>. Исходный проект: <a href="https://github.com/sudiptacmd/homedroid">sudiptacmd/homedroid</a>.</p></details>
+<details><summary>Какая лицензия у проекта?</summary><p>Исходный HomeDroid распространяется под GPL-3.0. При распространении производной версии необходимо сохранять уведомления об авторских правах и выполнять условия лицензии.</p></details>
+<aside class="article-cta"><h2>Хотите следить за разработкой?</h2><a class="button primary" href="https://github.com/dimliferu/DimLifeHomeDroid">Открыть репозиторий DimLife</a><a href="/ru/">Вернуться на главную</a><p class="fine">Русская локализация добавляется постепенно. Пока часть экранов и справочных материалов остаётся на английском.</p></aside>
+</article></main>
+<footer class="wrap"><div class="footer-top"><a class="brand" href="/ru/"><img src="/img/homedroid-mark.svg" width="28" height="28" alt="">DimLife HomeDroid</a><p>Форк HomeDroid от DimLife. Исходный проект создан Sudipta Goswami.</p></div><nav aria-label="Навигация в подвале"><a href="/ru/">Главная</a><a href="/faq/" lang="en">English FAQ</a><a href="https://github.com/dimliferu/DimLifeHomeDroid">Репозиторий</a><a href="https://github.com/sudiptacmd/homedroid">Исходный код</a></nav><p class="fine">Русская версия · GPL-3.0 · В разработке</p></footer>
+</body>
+</html>

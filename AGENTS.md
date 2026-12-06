@@ -76,18 +76,16 @@ must be internationalizable from its first change.** Do not add visible copy as 
 to translate it later.
 
 - Android: add every visible string to the English base resources and the matching resource file
-  under each supported locale (currently `values-pt-rBR/`) in the same change. This includes
+  under each supported locale (currently `values-ru/`, `values-pt-rBR/` and `values-ar/`) in the same change. This includes
   `strings.xml`, widget/manifest labels, descriptions and accessibility text; use `getString(R.string.key)`
-  or `resources.getQuantityString(...)` at call sites. English is the source catalogue and fallback;
-  a fresh app defaults to English, and PT-BR remains selectable.
+  or `resources.getQuantityString(...)` at call sites. English is the source catalogue and fallback; a fresh app follows the system language, and Russian, English, PT-BR and Arabic are selectable.
 - Website and web UI: put copy in the surface's locale catalogue/locale route and provide the same
-  UI in English and PT-BR for any new or changed page/component. Follow the route/catalogue pattern
+  UI in English, Russian, PT-BR and Arabic for any new or changed page/component. Follow the route/catalogue pattern
   documented in `docs/i18n.md`; keep the language selector, canonical URLs and `hreflang` links in
   sync. Do not create language-specific FAQ questions as a substitute for locale selection.
 - Keep all supported catalogues in parity for keys, placeholders, plurals and accessible names;
   Android lint must pass without suppressing missing translations for visible strings.
-  New language catalogues must include every visible string for that surface before the language is
-  offered. A missing entry may use English fallback only when the surface's documented fallback
+  New language catalogues must include every visible string for that surface before the language is offered. A missing entry may use English fallback only when the surface's documented fallback
   mechanism is in use; it must not silently omit the key from a supported catalogue.
 - **Use resources at call sites:** no user-facing literal in Android `design.*`, sheet titles,
   snackbars, content descriptions or validation messages. Preserve placeholders (`%1$s`, `%1$d`)

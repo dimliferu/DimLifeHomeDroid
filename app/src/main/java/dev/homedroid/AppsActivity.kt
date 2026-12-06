@@ -153,6 +153,19 @@ class AppsActivity : MobileActivity() {
         box.addView(head)
 
         val description = when (app.id) {
+            "jellyfin" -> getString(R.string.apps_jellyfin_description)
+            "qbittorrent" -> getString(R.string.apps_qbittorrent_description)
+            "aria2" -> getString(R.string.apps_aria2_description)
+            "prowlarr" -> getString(R.string.apps_prowlarr_description)
+            "radarr" -> getString(R.string.apps_radarr_description)
+            "sonarr" -> getString(R.string.apps_sonarr_description)
+            "seerr" -> getString(R.string.apps_seerr_description)
+            "homeassistant" -> getString(R.string.apps_homeassistant_description)
+            "immich" -> getString(R.string.apps_immich_description)
+            "adguard" -> getString(R.string.apps_adguard_description)
+            "stalwart" -> getString(R.string.apps_stalwart_description)
+            "syncthing" -> getString(R.string.apps_syncthing_description)
+            "vaultwarden" -> getString(R.string.apps_vaultwarden_description)
             "mosquitto" -> getString(R.string.apps_mosquitto_description)
             "filex" -> getString(R.string.apps_filex_description)
             "minecraft" -> getString(R.string.apps_minecraft_description, app.update.target.orEmpty().substringBeforeLast('-'))
@@ -161,9 +174,10 @@ class AppsActivity : MobileActivity() {
         box.addView(design.text(description, TypeStyle.BodyMedium, p.onSurfaceVariant),
             design.lp(top = Space.SM))
         ModuleResources.of(this, app.id)?.let { resources ->
-            box.addView(design.text(resources.summary, TypeStyle.BodySmall, p.onSurfaceVariant).apply {
+            val summary = getString(R.string.apps_resource_summary, resources.ram, resources.cpu)
+            box.addView(design.text(summary, TypeStyle.BodySmall, p.onSurfaceVariant).apply {
                 maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END
-                tooltipText = resources.summary
+                tooltipText = summary
             }, design.lp(top = Space.XS))
         }
         val notice = design.text("", TypeStyle.BodySmall).apply {

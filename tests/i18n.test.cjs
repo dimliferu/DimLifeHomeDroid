@@ -1,4 +1,4 @@
-// Localization guards: the English catalogue is the key set; Brazilian Portuguese and Arabic
+// Localization guards: the English catalogue is the key set; Russian, Brazilian Portuguese and Arabic
 // must translate every key without changing placeholders. Migrated screens must not carry
 // hardcoded UI text. See docs/i18n.md.
 "use strict";
@@ -10,6 +10,7 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const EN = path.join(root, "app/src/main/res/values/strings.xml");
 const PT = path.join(root, "app/src/main/res/values-pt-rBR/strings.xml");
+const RU = path.join(root, "app/src/main/res/values-ru/strings.xml");
 const AR = path.join(root, "app/src/main/res/values-ar/strings.xml");
 
 function read(file) {
@@ -92,6 +93,60 @@ test("Portuguese plurals preserve arguments in the forms the locale uses", () =>
   assertPluralCatalog(catalog(read(EN)).plurals, catalog(read(PT)).plurals, "pt-BR");
 });
 
+test("Russian translates every English string", () => {
+  const en = catalog(read(EN)).strings;
+  const ru = catalog(read(RU)).strings;
+  const missing = [...en.keys()].filter((k) => !ru.has(k));
+  const extra = [...ru.keys()].filter((k) => !en.has(k));
+  assert.deepEqual(missing, [], `missing ru strings: ${missing.join(", ")}`);
+  assert.deepEqual(extra, [], `unknown ru strings: ${extra.join(", ")}`);
+  for (const [key, body] of ru) {
+    assert.ok(body.trim().length > 0, `${key} is empty`);
+    assert.deepEqual(placeholders(body), placeholders(en.get(key)), `${key} changed its placeholders`);
+  }
+});
+
+test("Russian plurals preserve arguments in the forms the locale uses", () => {
+  assertPluralCatalog(catalog(read(EN)).plurals, catalog(read(RU)).plurals, "ru");
+});
+
+test("Russian app catalogue descriptions are wired into both app and dashboard", () => {
+  const ids = ["jellyfin", "qbittorrent", "aria2", "prowlarr", "radarr", "sonarr", "seerr", "homeassistant", "immich", "adguard", "stalwart", "syncthing", "vaultwarden"];
+  const activity = read(path.join(root, "app/src/main/java/dev/homedroid/AppsActivity.kt"));
+  const dashboard = read(path.join(root, "app/src/main/assets/dashboard.html"));
+  const russian = read(RU);
+  for (const id of ids) {
+    assert.ok(russian.includes(`name="apps_${id}_description"`), `missing Russian description for ${id}`);
+    assert.ok(activity.includes(`R.string.apps_${id}_description`), `Android app library does not use localized description for ${id}`);
+    const start = dashboard.indexOf(`  ${id}: {`);
+    const ru = dashboard.indexOf("ru: {description:", start);
+    const end = dashboard.indexOf("\n  },", start);
+    assert.ok(start >= 0 && ru > start && end > ru, `dashboard has no Russian description for ${id}`);
+  }
+  assert.ok(dashboard.includes("moduleResourceCopy"), "dashboard module resource labels are not localized");
+});
+
+test("Russian Direct Share catalogue preserves every key and placeholder", () => {
+  const source = read(path.join(root, "app/src/main/assets/direct-share.js"));
+  const catalogue = (locale, nextLocale) => {
+    const start = source.indexOf(`  ${locale}: {`);
+    const end = source.indexOf(`  ${nextLocale}: {`, start);
+    assert.ok(start >= 0 && end > start, `missing ${locale} Direct Share catalogue`);
+    const entries = new Map();
+    for (const match of source.slice(start, end).matchAll(/([A-Za-z][A-Za-z0-9]*): '((?:\\.|[^'])*)'/g)) {
+      entries.set(match[1], match[2]);
+    }
+    return entries;
+  };
+  const en = catalogue("en", "'pt-BR'");
+  const ru = catalogue("ru", "ar");
+  assert.deepEqual([...ru.keys()].sort(), [...en.keys()].sort());
+  const placeholders = (value) => (value.match(/\{[A-Za-z]+\}/g) || []).sort();
+  for (const [key, value] of ru) {
+    assert.deepEqual(placeholders(value), placeholders(en.get(key)), `${key} changed its placeholders`);
+  }
+});
+
 test("Arabic translates every English string", () => {
   const en = catalog(read(EN)).strings;
   const ar = catalog(read(AR)).strings;
@@ -132,10 +187,12 @@ test("navigation uses the target activity as the selected tab identity", () => {
 test("language preference only offers shipped catalogues", () => {
   const core = read(path.join(root, "app/src/main/java/dev/homedroid/LocaleCore.kt"));
   const config = read(path.join(root, "app/src/main/java/dev/homedroid/Config.kt"));
-  assert.match(core, /val offered = listOf\(SYSTEM, ENGLISH, PORTUGUESE_BRAZIL, ARABIC\)/);
-  assert.match(core, /const val DEFAULT = ENGLISH/);
+  assert.match(core, /val offered = listOf\(SYSTEM, RUSSIAN, ENGLISH, PORTUGUESE_BRAZIL, ARABIC\)/);
+  assert.match(core, /const val DEFAULT = SYSTEM/);
+  assert.match(core, /const val RUSSIAN = "ru"/);
   assert.match(config, /prefs\.getString\("language", LocaleCore\.DEFAULT\)/);
   assert.ok(fs.existsSync(PT), "values-pt-rBR/strings.xml is missing");
+  assert.ok(fs.existsSync(RU), "values-ru/strings.xml is missing");
   assert.ok(fs.existsSync(AR), "values-ar/strings.xml is missing");
 });
 
@@ -180,6 +237,10 @@ test("website locale routes expose a scalable language selector", () => {
     ["site/faq/index.html", 'lang="en"', 'href="/pt-br/faq/"'],
     ["site/pt-br/index.html", 'lang="pt-BR"', 'href="/"'],
     ["site/pt-br/faq/index.html", 'lang="pt-BR"', 'href="/faq/"'],
+    ["site/ru/index.html", 'lang="ru"', 'href="/"'],
+    ["site/ru/faq/index.html", 'lang="ru"', 'href="/faq/"'],
+    ["site/guides/getting-started/index.html", 'lang="en"', 'href="/ru/guides/getting-started/"'],
+    ["site/ru/guides/getting-started/index.html", 'lang="ru"', 'href="/guides/getting-started/"'],
   ];
   for (const [file, language, alternate] of pages) {
     const html = read(path.join(root, file));
@@ -187,6 +248,16 @@ test("website locale routes expose a scalable language selector", () => {
     assert.match(html, /class="nav-language"/, `${file} has no language selector`);
     assert.ok(html.includes(alternate), `${file} does not link to its alternate locale`);
   }
+  const englishHome = read(path.join(root, "site/index.html"));
+  const portugueseHome = read(path.join(root, "site/pt-br/index.html"));
+  const russianHome = read(path.join(root, "site/ru/index.html"));
+  assert.ok(englishHome.includes('href="/ru/" lang="ru"'));
+  assert.ok(portugueseHome.includes('href="/ru/" lang="ru"'));
+  assert.ok(russianHome.includes("Русский"));
+  const sitemap = read(path.join(root, "site/sitemap.xml"));
+  assert.ok(sitemap.includes("https://homedroid.seltiv.com/ru/"));
+  assert.ok(sitemap.includes("https://homedroid.seltiv.com/ru/faq/"));
+  assert.ok(sitemap.includes("https://homedroid.seltiv.com/ru/guides/getting-started/"));
   const englishFaq = read(path.join(root, "site/faq/index.html"));
   const portugueseFaq = read(path.join(root, "site/pt-br/faq/index.html"));
   assert.doesNotMatch(englishFaq, /Is Homedroid available in Portuguese/i);

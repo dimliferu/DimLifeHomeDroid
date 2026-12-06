@@ -179,10 +179,11 @@
     <string name="lock_use_pin">استخدام رمز PIN</string>
 
     <string name="settings_language">اللغة</string>
-    <string name="settings_language_body">لغة تطبيق الهاتف. الإنجليزية هي الافتراضية، ويمكن اختيار Português (Brasil) أو العربية من الإعدادات. لوحة التحكم على الويب وصفحات المساعدة ما زالت بالإنجليزية.</string>
+    <string name="settings_language_body">لغة التطبيق على الهاتف. افتراضيًا، يتبع التطبيق لغة النظام. يمكن اختيار Русский أو English أو Português (Brasil) أو العربية من الإعدادات. لا تزال معظم صفحات لوحة التحكم والمساعدة باللغة الإنجليزية.</string>
     <string name="settings_language_follows">«الافتراضي للنظام» يتبع لغة الهاتف (%1$s).</string>
     <string name="settings_language_system">الافتراضي للنظام</string>
     <string name="settings_language_english">English</string>
+    <string name="settings_language_russian">Русский</string>
     <string name="settings_language_portuguese">Português (Brasil)</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_display">العرض</string>
@@ -350,6 +351,20 @@
     <string name="settings_keys_private">هذا مفتاح خاص. الصق المفتاح العام (ملف pub) بدلًا منه.</string>
     <string name="settings_keys_error">تعذّر حفظ مفاتيح SSH</string>
     <string name="settings_keys_saved">تم حفظ مفاتيح SSH</string>
+    <string name="apps_jellyfin_description">شغّل الأفلام والمسلسلات والموسيقى على أي جهاز.</string>
+    <string name="apps_qbittorrent_description">عميل تورنت لتنزيل الملفات ومشاركتها في مكتبة الوسائط.</string>
+    <string name="apps_aria2_description">عميل تورنت خفيف يستخدم نحو 10 ميغابايت من الذاكرة ولا يملك صفحة ويب خاصة به.</string>
+    <string name="apps_prowlarr_description">يجمع فهارس التورنت في مكان واحد ويشاركها مع Radarr وSonarr.</string>
+    <string name="apps_radarr_description">يعثر على الأفلام وينزّلها وينظمها في مكتبة الوسائط.</string>
+    <string name="apps_sonarr_description">يتابع الحلقات الجديدة وينزّلها وينظمها حسب المسلسل والموسم.</string>
+    <string name="apps_seerr_description">كتالوج سهل لاكتشاف الأفلام والمسلسلات وطلب إضافتها إلى مكتبة الوسائط.</string>
+    <string name="apps_homeassistant_description">مركز لأتمتة المنزل وإدارة الأجهزة والخدمات المتصلة.</string>
+    <string name="apps_immich_description">انسخ الصور ومقاطع الفيديو احتياطيًا باستخدام تطبيقات Immich للهاتف.</string>
+    <string name="apps_adguard_description">يحظر الإعلانات وأدوات التتبع على مستوى الشبكة.</string>
+    <string name="apps_stalwart_description">خادم بريد إلكتروني خاص بك مع SMTP وIMAP وJMAP ولوحة إدارة ويب.</string>
+    <string name="apps_syncthing_description">يزامن المجلدات بين هذا الهاتف وأجهزة الكمبيوتر والهواتف الأخرى مباشرةً وبشكل مشفر.</string>
+    <string name="apps_vaultwarden_description">مدير كلمات مرور مستضاف ذاتيًا ومتوافق مع Bitwarden.</string>
+    <string name="apps_resource_summary">الذاكرة %1$s · المعالج %2$s</string>
     <string name="apps_search">البحث في التطبيقات</string>
     <string name="apps_no_matches">لا توجد تطبيقات مطابقة</string>
     <string name="apps_mosquitto_description">وسيط MQTT لأنظمة Home Assistant وZigbee2MQTT وأجهزة المنزل الذكي الأخرى.</string>

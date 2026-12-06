@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Первый запуск DimLife HomeDroid — инструкция</title>
+<meta name="description" content="Пошаговая инструкция: подготовьте Android-смартфон, запустите сервер HomeDroid и откройте веб-панель в браузере.">
+<link rel="canonical" href="https://homedroid.seltiv.com/ru/guides/getting-started/">
+<link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/guides/getting-started/">
+<link rel="alternate" hreflang="ru" href="https://homedroid.seltiv.com/ru/guides/getting-started/">
+<link rel="alternate" hreflang="x-default" href="https://homedroid.seltiv.com/guides/getting-started/">
+<meta name="theme-color" content="#0a100f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DimLife HomeDroid">
+<meta property="og:title" content="Первый запуск DimLife HomeDroid">
+<meta property="og:description" content="Пошаговая настройка домашнего сервера на старом Android-смартфоне.">
+<meta property="og:url" content="https://homedroid.seltiv.com/ru/guides/getting-started/">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+<link rel="stylesheet" href="/styles.css">
+<script src="/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+<header class="header"><div class="nav wrap">
+<a class="brand" href="/ru/"><img src="/img/homedroid-mark.svg" width="32" height="32" alt="">DimLife HomeDroid<span class="beta">BETA</span></a>
+<nav aria-label="Основная навигация"><a href="/ru/">Главная</a><a href="/ru/faq/">FAQ</a><details class="nav-language"><summary aria-label="Язык: русский">RU <span aria-hidden="true">⌄</span></summary><div class="nav-language-options"><a href="/guides/getting-started/" lang="en">English</a><a href="/ru/guides/getting-started/" lang="ru" aria-current="page">Русский</a></div></details><a class="nav-download" href="/ru/#start">Начало работы <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main id="main"><article class="wrap article guide-article">
+<nav class="breadcrumb" aria-label="Навигация"><a href="/ru/">DimLife HomeDroid</a><span>/</span>Руководства<span>/</span>Первый запуск</nav>
+<span class="eyebrow">РУКОВОДСТВО / СМАРТФОН</span>
+<h1>Как превратить старый Android-смартфон в домашний сервер</h1>
+<p class="lead">Установите приложение, запустите сервер и войдите в веб-панель с компьютера или другого устройства. Root и Termux не требуются.</p>
+<figure><img src="/media/guide-getting-started.webp" alt="Экран Android-смартфона во время настройки HomeDroid" width="1080" height="2400" loading="lazy"><figcaption>Пример настройки на Android. Внешний вид может отличаться в зависимости от версии приложения.</figcaption></figure>
+<h2>Перед началом</h2>
+<ul><li>Смартфон с Android 9 или новее, исправным аккумулятором и свободным местом.</li><li>Подключение к интернету для загрузки приложения и модулей.</li><li>Компьютер или другое устройство в той же доверенной сети Wi-Fi, чтобы открыть панель управления.</li><li>Для большинства современных модулей предпочтителен 64-битный процессор. Тяжёлые службы требуют больше оперативной памяти.</li></ul>
+<h2>Первый запуск: пошагово</h2>
+<ol class="guide-steps">
+<li><h3>Установите приложение</h3><p>Получите APK исходного проекта HomeDroid и установите его на смартфон. Android может попросить разрешить установку приложений из используемого браузера или файлового менеджера. Собственная русифицированная сборка DimLife пока не опубликована.</p></li>
+<li><h3>Запустите сервер</h3><p>Откройте приложение и нажмите «Запустить сервер». После запуска на экране появится локальный адрес панели управления, например <code>http://192.168.1.20:8800</code>.</p></li>
+<li><h3>Сохраните пароль панели</h3><p>В приложении откройте сведения для входа в панель управления и скопируйте пароль. Не отправляйте его посторонним и не публикуйте в открытом доступе.</p></li>
+<li><h3>Разрешите работу в фоне</h3><p>В настройках Android разрешите приложению работу без ограничений энергосбережения, если хотите, чтобы службы продолжали работать при выключенном экране. Названия пунктов зависят от производителя смартфона.</p></li>
+<li><h3>Откройте панель управления</h3><p>На компьютере или другом телефоне, подключённом к той же сети, откройте показанный IP-адрес и порт в браузере. Введите пароль. Если страница не открывается, проверьте, что устройства находятся в одной сети и Wi-Fi не изолирует клиентов друг от друга.</p></li>
+<li><h3>Установите первый модуль</h3><p>Откройте раздел модулей, выберите нужную службу и перед установкой оцените её требования к процессору, оперативной памяти и хранилищу. Начните с одного лёгкого модуля и проверьте стабильность работы.</p></li>
+</ol>
+<h2>Полезно знать</h2>
+<ul><li>Локальный адрес панели использует HTTP без шифрования. Используйте его только в доверенной домашней сети.</li><li>Для удалённого доступа изучите Tailscale или Cloudflare Tunnel. Не открывайте порты роутера без понимания последствий.</li><li>Обеспечьте смартфону вентиляцию и не накрывайте его во время работы.</li><li>Если аккумулятор вздулся, повреждён или сильно нагревается, не используйте такой телефон как постоянно работающий сервер.</li><li>Если производитель поддерживает ограничение максимального заряда, используйте штатную функцию. Не подключайте блок питания напрямую к контактам аккумулятора.</li></ul>
+<aside class="article-cta"><h2>Что дальше?</h2><ul><li><a href="/ru/faq/">Ответы на частые вопросы</a></li><li><a href="/ru/#features">Возможности и модули</a></li><li><a href="https://github.com/dimliferu/DimLifeHomeDroid">Следить за русификацией на GitHub</a></li></ul><p class="fine">Инструкция описывает исходную архитектуру HomeDroid. Экраны и отдельные шаги могут измениться в будущих версиях DimLife HomeDroid.</p></aside>
+</article></main>
+<footer class="wrap"><div class="footer-top"><a class="brand" href="/ru/"><img src="/img/homedroid-mark.svg" width="28" height="28" alt="">DimLife HomeDroid</a><p>Форк HomeDroid от DimLife. Исходный проект создан Sudipta Goswami.</p></div><nav aria-label="Навигация в подвале"><a href="/ru/">Главная</a><a href="/ru/faq/">Вопросы и ответы</a><a href="https://github.com/dimliferu/DimLifeHomeDroid">Репозиторий</a><a href="https://github.com/sudiptacmd/homedroid">Исходный проект</a></nav><p class="fine">Русская инструкция · Проект находится в разработке</p></footer>
+</body>
+</html>

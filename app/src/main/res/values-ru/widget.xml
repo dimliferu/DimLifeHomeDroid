@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_status_label">Статус HomeDroid</string>
+    <string name="widget_clock_label">Часы док-режима</string>
+    <string name="widget_clock_description">Часы с отображением состояния сервера. Нажмите, чтобы открыть док-режим.</string>
+    <string name="dock_dream_label">Док-режим HomeDroid</string>
+</resources>

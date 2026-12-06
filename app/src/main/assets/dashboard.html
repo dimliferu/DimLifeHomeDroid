@@ -2302,6 +2302,16 @@ function badge(state, restarts) {
 
 // ---- Overview --------------------------------------------------------------------------
 const level = (pct, low = false) => { const p = low ? 100 - pct : pct; return p > 90 ? 'bad' : p > 75 ? 'warn' : 'ok'; };
+function dashboardLocale() {
+  const language = typeof navigator !== 'undefined' ? navigator.language : '';
+  return /^ru(?:-|$)/i.test(language) ? 'ru' : /^pt(?:-|$)/i.test(language) ? 'pt-BR' : /^ar(?:-|$)/i.test(language) ? 'ar' : 'en';
+}
+const overviewCopy = {
+  ru: {overview:'Обзор',edit:'Изменить расположение',attention:'Некоторые службы требуют внимания',online:'Домашний сервер работает',services:'служб запущено',manage:'Управление службами',cpu:'Загрузка ЦП',temperature:'Температура',battery:'Аккумулятор',network:'Сеть',memory:'Использование памяти',storage:'Использование хранилища',cpuServers:'Серверы HomeDroid · ядер: ',cpuBattery:'Аккумулятор',cpuLabel:'ЦП',normal:'норма',hot:'перегрев',upload:'отдача',wholePhone:'весь телефон',charging:'Заряжается',onBattery:'От аккумулятора'},
+  'pt-BR': {overview:'Visão geral',edit:'Editar layout',attention:'Alguns serviços precisam de atenção',online:'Seu servidor doméstico está online',services:'serviços em execução',manage:'Gerenciar serviços',cpu:'Uso da CPU',temperature:'Temperatura',battery:'Bateria',network:'Rede',memory:'Uso da memória',storage:'Uso do armazenamento',cpuServers:'Servidores Homedroid · núcleos: ',cpuBattery:'Bateria',cpuLabel:'CPU',normal:'normal',hot:'superaquecimento',upload:'upload',wholePhone:'telefone inteiro',charging:'Carregando',onBattery:'Na bateria'},
+  ar: {overview:'نظرة عامة',edit:'تعديل التخطيط',attention:'بعض الخدمات تتطلب الانتباه',online:'الخادم المنزلي متصل',services:'خدمات قيد التشغيل',manage:'إدارة الخدمات',cpu:'استخدام المعالج',temperature:'درجة الحرارة',battery:'البطارية',network:'الشبكة',memory:'استخدام الذاكرة',storage:'استخدام التخزين',cpuServers:'خوادم Homedroid · الأنوية: ',cpuBattery:'البطارية',cpuLabel:'المعالج',normal:'طبيعي',hot:'ارتفاع الحرارة',upload:'رفع',wholePhone:'الهاتف بالكامل',charging:'قيد الشحن',onBattery:'على البطارية'}
+};
+function ovText(key) { const c = overviewCopy[dashboardLocale()] || {}; const en = {overview:'Overview',attention:'Some services need attention',online:'Your home server is online',services:'services running',manage:'Manage services',cpu:'CPU load',temperature:'Temperature',battery:'Battery',network:'Network',memory:'Memory in use',storage:'Storage in use',cpuServers:"Homedroid's servers · ",cpuBattery:'Battery',cpuLabel:'CPU',normal:'normal',hot:'too hot',upload:'upload',wholePhone:'whole phone',charging:'Charging',onBattery:'On battery',edit:'Edit layout'}; return c[key] || en[key] || key; }
 function stat(ic, k, v, sub, pct, cls, graph) {
   return `<div class="card stat"><div class="k">${icon(ic)}${k}</div><div class="v">${v}</div>
     ${graph || `<div class="meter ${cls}"><i style="width:${Math.max(2, Math.min(100, pct))}%"></i></div>`}<div class="s">${sub}</div></div>`;
@@ -2378,22 +2388,64 @@ const localizedModules = {
   filex: {
     en: {description: 'Share files with links and file requests, manage accounts with per-folder access, and use WebDAV.', note: 'Indexing and thumbnail generation increase CPU use after large uploads.'},
     'pt-BR': {description: 'Compartilhe arquivos por links e solicitações, gerencie contas com acesso por pasta e use WebDAV.', note: 'A indexação e a criação de miniaturas aumentam o uso da CPU após envios grandes.'},
+    ru: {description: 'Обменивайтесь файлами и ссылками, создавайте запросы на загрузку, управляйте учётными записями с правами доступа к отдельным папкам и используйте WebDAV.', note: 'Индексация и создание миниатюр повышают нагрузку на процессор после загрузки большого количества файлов.'},
     ar: {description: 'شارك الملفات عبر الروابط والطلبات، وأدر الحسابات بصلاحيات لكل مجلد، واستخدم WebDAV.', note: 'تزداد حمولة المعالج أثناء الفهرسة وإنشاء الصور المصغّرة بعد رفع ملفات كبيرة.'},
   },
   minecraft: {
     en: {description: 'Host a Minecraft Java Edition server with Paper. Review the Minecraft EULA and set eula=true in the Minecraft folder under Files.', note: 'World generation raises CPU use. The Java heap is limited to 1 GB by default.'},
     'pt-BR': {description: 'Hospede um servidor de Minecraft Java Edition com Paper. Leia o EULA do Minecraft e defina eula=true na pasta Minecraft em Arquivos.', note: 'A geração do mundo aumenta o uso da CPU. Por padrão, o heap do Java é limitado a 1 GB.'},
+    ru: {description: 'Запустите сервер Minecraft Java Edition на базе Paper. Ознакомьтесь с лицензионным соглашением Minecraft и укажите eula=true в папке Minecraft в разделе «Файлы».', note: 'Генерация игрового мира повышает нагрузку на процессор. По умолчанию для Java выделяется не более 1 ГБ памяти.'},
     ar: {description: 'استضف خادم Minecraft Java Edition باستخدام Paper. راجع اتفاقية ترخيص Minecraft واضبط eula=true في مجلد Minecraft ضمن «الملفات».', note: 'يزداد استخدام المعالج عند إنشاء العوالم. الحد الافتراضي لذاكرة كومة Java هو 1 GB.'},
+  },
+  jellyfin: {
+    ru: {description: 'Смотрите фильмы, сериалы и слушайте музыку на любом устройстве.', note: 'При обычном воспроизведении нагрузка невысока. Программное перекодирование видео может загрузить все ядра процессора.'},
+  },
+  qbittorrent: {
+    ru: {description: 'Торрент-клиент для загрузки и раздачи файлов в медиатеке.', note: 'Потребление памяти растёт с числом активных торрентов. Проверка завершённой загрузки ненадолго повышает нагрузку.'},
+  },
+  aria2: {
+    ru: {description: 'Лёгкий торрент-клиент, использующий около 10 МБ памяти и не имеющий собственной веб-страницы.', note: 'Потребление памяти растёт с числом активных торрентов; отдельная веб-страница не нужна.'},
+  },
+  prowlarr: {
+    ru: {description: 'Собирает торрент-индексаторы в одном месте и передаёт их в Radarr и Sonarr.', note: 'Нагрузка возрастает на несколько секунд во время каждого поиска.'},
+  },
+  radarr: {
+    ru: {description: 'Находит, загружает и организует фильмы в вашей медиатеке.', note: 'Нагрузка повышается при импорте загрузок и повторном сканировании большой медиатеки.'},
+  },
+  sonarr: {
+    ru: {description: 'Отслеживает новые серии, загружает их и сортирует по сериалам и сезонам.', note: 'Нагрузка повышается при импорте загрузок и повторном сканировании большой медиатеки.'},
+  },
+  seerr: {
+    ru: {description: 'Удобный каталог фильмов и сериалов с возможностью отправлять запросы на добавление в медиатеку.', note: 'В основном простаивает; ищет фильмы и сериалы, когда вы просматриваете каталог.'},
+  },
+  homeassistant: {
+    ru: {description: 'Центр управления умным домом, подключёнными устройствами и службами.', note: 'Зависит от используемых интеграций; в большинстве домашних сценариев нагрузка невысока.'},
+  },
+  immich: {
+    ru: {description: 'Создавайте резервные копии фотографий и видео с помощью мобильных приложений Immich.', note: 'Создание миниатюр и перекодирование видео после загрузки задействуют все ядра, затем нагрузка снижается. Распознавание лиц и объектов выключено.'},
+  },
+  adguard: {
+    ru: {description: 'Блокирует рекламу и трекеры во всей вашей сети.', note: 'Большие списки блокировки требуют больше памяти.'},
+  },
+  stalwart: {
+    ru: {description: 'Ваш собственный почтовый сервер с поддержкой SMTP, IMAP, JMAP и веб-панелью администратора.', note: 'Проверка спама немного увеличивает расход ресурсов для каждого письма.'},
+  },
+  syncthing: {
+    ru: {description: 'Синхронизирует папки между этим телефоном, компьютерами и другими телефонами напрямую и с шифрованием.', note: 'Потребление памяти растёт с количеством синхронизируемых файлов. Сканирование и хеширование новых или изменённых файлов временно нагружает процессор.'},
+  },
+  vaultwarden: {
+    ru: {description: 'Самостоятельно размещаемый менеджер паролей, совместимый с Bitwarden.', note: 'Около 32 МБ в простое; расход ненадолго растёт при входе Argon2 и синхронизации хранилища.'},
   },
 };
 const moduleConnectionCopy = {
   en: {mosquitto: 'MQTT broker for Home Assistant, Zigbee2MQTT and other smart home devices.', mosquittoNote: 'Memory use grows with connected devices and queued messages.', connection: 'Connection details', host: 'Host', port: 'Port', user: 'Username', password: 'Default password', failed: 'Connection details are unavailable', close: 'Close'},
   'pt-BR': {mosquitto: 'Broker MQTT para Home Assistant, Zigbee2MQTT e outros dispositivos de automação residencial.', mosquittoNote: 'O uso de memória aumenta com a quantidade de dispositivos conectados e mensagens na fila.', connection: 'Dados de conexão', host: 'Servidor', port: 'Porta', user: 'Usuário', password: 'Senha padrão', failed: 'Os dados de conexão não estão disponíveis', close: 'Fechar'},
+  ru: {mosquitto: 'Брокер MQTT для Home Assistant, Zigbee2MQTT и других устройств умного дома.', mosquittoNote: 'Потребление памяти растёт с увеличением числа подключённых устройств и сообщений в очереди.', connection: 'Данные для подключения', host: 'Хост', port: 'Порт', user: 'Имя пользователя', password: 'Пароль по умолчанию', failed: 'Данные для подключения недоступны', close: 'Закрыть'},
   ar: {mosquitto: 'وسيط MQTT لأنظمة Home Assistant وZigbee2MQTT وأجهزة المنزل الذكي الأخرى.', mosquittoNote: 'يزداد استخدام الذاكرة مع عدد الأجهزة المتصلة والرسائل في قائمة الانتظار.', connection: 'بيانات الاتصال', host: 'الخادم', port: 'المنفذ', user: 'اسم المستخدم', password: 'كلمة المرور الافتراضية', failed: 'بيانات الاتصال غير متاحة', close: 'إغلاق'},
 };
 function moduleConnectionLocale() {
   const language = typeof navigator !== 'undefined' ? navigator.language : '';
-  return /^pt(?:-|$)/i.test(language) ? 'pt-BR' : /^ar(?:-|$)/i.test(language) ? 'ar' : 'en';
+  return /^ru(?:-|$)/i.test(language) ? 'ru' : /^pt(?:-|$)/i.test(language) ? 'pt-BR' : /^ar(?:-|$)/i.test(language) ? 'ar' : 'en';
 }
 async function showModuleConnection(id) {
   const locale = moduleConnectionLocale(), copy = moduleConnectionCopy[locale], host = hostFor();
@@ -2426,7 +2478,7 @@ function modCard(x) {
     </div>
     <div class="desc"${(x.id === 'mosquitto' || localized) ? ` lang="${locale}"` : ''}>${esc(x.id === 'mosquitto' ? copy.mosquitto : (localized?.description || x.description))}</div>
     ${chips.length ? `<div class="chips">${chips.join('')}</div>` : ''}
-    ${modResources(x.resources, x.id === 'mosquitto' ? {text: copy.mosquittoNote, locale} : localized ? {text: localized.note, locale} : null)}
+    ${modResources(x.resources, x.id === 'mosquitto' ? {text: copy.mosquittoNote, locale} : localized?.note ? {text: localized.note, locale} : null)}
     ${x.notice ? `<div class="notice">${icon('alert')}<span>${esc(x.notice)}</span></div>` : ''}
     ${x.kind === 'app' && x.installed && x.update?.status === 'error' ? `<div class="notice">${icon('alert')}<span>Couldn't check for updates: ${esc(x.update.error || 'check failed')}</span></div>` : ''}
     ${x.id === 'tailscale' && x.enabled ? tailscaleInfo(x.tailscale) : ''}
@@ -2449,11 +2501,19 @@ function modCard(x) {
     </div></div>`;
 }
 // Typical memory and CPU use (assets/resources.json): one quiet line plus what drives it.
+const moduleResourceCopy = {
+  en: {aria: 'Typical use: memory {ram}, CPU {cpu}', memory: 'Memory', cpu: 'CPU'},
+  'pt-BR': {aria: 'Uso típico: memória {ram}, CPU {cpu}', memory: 'Memória', cpu: 'CPU'},
+  ru: {aria: 'Обычная нагрузка: память {ram}, процессор {cpu}', memory: 'Память', cpu: 'ЦП'},
+  ar: {aria: 'الاستخدام المعتاد: الذاكرة {ram}، المعالج {cpu}', memory: 'الذاكرة', cpu: 'المعالج'},
+};
 function modResources(r, note = null) {
   if (!r) return '';
-  return `<div class="mod-res" aria-label="Typical use: memory ${esc(r.ram)}, CPU ${esc(r.cpu)}">
-    <span>${icon('memory')}Memory <b>${esc(r.ram)}</b></span>
-    <span>${icon('cpu')}CPU <b class="lvl ${esc(r.cpu)}">${esc(r.cpu)}</b></span>
+  const copy = moduleResourceCopy[moduleConnectionLocale()];
+  const label = copy.aria.replace('{ram}', r.ram).replace('{cpu}', r.cpu);
+  return `<div class="mod-res" aria-label="${esc(label)}">
+    <span>${icon('memory')}${copy.memory} <b>${esc(r.ram)}</b></span>
+    <span>${icon('cpu')}${copy.cpu} <b class="lvl ${esc(r.cpu)}">${esc(r.cpu)}</b></span>
     ${note ? `<small lang="${note.locale}">${esc(note.text)}</small>` : r.note ? `<small>${esc(r.note)}</small>` : ''}</div>`;
 }
 function drawModuleList() {
@@ -4557,21 +4617,21 @@ const miniMd = text => {
 function paintHealth(el, d) {
   const s = d.status, services = d.services, running = services.filter(x => x.state === 'running').length, crashing = services.some(x => x.state === 'backoff');
   const box = $('#ovHealth', el);
-  setHTML(box, `<span class="dot"></span><b>${crashing ? 'Some services need attention' : 'Your home server is online'}</b><span class="hint grow">${running} services running · up ${ago(s.uptime)}</span><a href="#modules" class="btn ghost sm">Manage services ${icon('external')}</a>`);
+  setHTML(box, `<span class="dot"></span><b>${crashing ? ovText('attention') : ovText('online')}</b><span class="hint grow">${running} ${ovText('services')} · up ${ago(s.uptime)}</span><a href="#modules" class="btn ghost sm">${ovText('manage')} ${icon('external')}</a>`);
   box.classList.toggle('needs-attention', crashing);
 }
 function paintVitals(el, d) {
   const s = d.status, mt = s.metrics, ram = 100 * (1 - s.ramFreeMb / s.ramTotalMb), disk = 100 * (1 - s.storageFreeMb / s.storageTotalMb);
   const hot = s.hot || ['hot', 'throttling', 'critical'].includes(mt.thermal), temp = mt.cpuTemp ?? s.batteryTemp;
   const tiles = [
-    stat('cpu', 'CPU load', `${mt.cpu.toFixed(mt.cpu < 10 ? 1 : 0)}<small>%</small>`, `Homedroid's servers · ${mt.cores} cores`, 0, '', spark([hist.cpu], 10)),
-    stat('temp', 'Temperature', formatTemp(temp, prefs.units.temp),
-      `${mt.cpuTemp != null ? `CPU · battery ${formatTemp(s.batteryTemp, prefs.units.temp).replace(/<[^>]+>/g, '')}` : 'Battery'} · ${hot ? `<b style="color:var(--bad)">${esc(mt.thermal === 'normal' ? 'too hot' : mt.thermal)}</b>` : esc(mt.thermal)}`,
+    stat('cpu', ovText('cpu'), `${mt.cpu.toFixed(mt.cpu < 10 ? 1 : 0)}<small>%</small>`, `${ovText('cpuServers')}${mt.cores}`, 0, '', spark([hist.cpu], 10)),
+    stat('temp', ovText('temperature'), formatTemp(temp, prefs.units.temp),
+      `${mt.cpuTemp != null ? `${ovText('cpuLabel')} · ${ovText('cpuBattery').toLowerCase()} ${formatTemp(s.batteryTemp, prefs.units.temp).replace(/<[^>]+>/g, '')}` : ovText('cpuBattery')} · ${hot ? `<b style="color:var(--bad)">${esc(mt.thermal === 'normal' ? ovText('hot') : mt.thermal)}</b>` : esc(mt.thermal === 'normal' ? ovText('normal') : mt.thermal)}`, 
       Math.min(100, Math.max(0, (temp - 20) * 2.5)), hot ? 'bad' : temp >= 40 ? 'warn' : 'ok'),
-    stat('net', 'Network', `<span class="updown"><span>↓ ${rate(mt.rxBps)}</span></span>`, `↑ ${rate(mt.txBps)} upload · whole phone`, 0, '', spark([hist.rx, hist.tx], 10240, ['', 'b'])),
-    stat('battery', 'Battery', `${s.battery}<small>%</small>`, s.charging ? 'Charging' : 'On battery', s.battery, level(s.battery, true)),
-    stat('memory', 'Memory in use', `${gb(s.ramTotalMb - s.ramFreeMb)}<small> / ${gb(s.ramTotalMb)} GB</small>`, `${gb(s.ramFreeMb)} GB free`, ram, level(ram)),
-    stat('disk', 'Storage in use', `${gb(s.storageTotalMb - s.storageFreeMb)}<small> / ${gb(s.storageTotalMb)} GB</small>`, `${gb(s.storageFreeMb)} GB free`, disk, level(disk)),
+    stat('net', ovText('network'), `<span class="updown"><span>↓ ${rate(mt.rxBps)}</span></span>`, `↑ ${rate(mt.txBps)} ${ovText('upload')} · ${ovText('wholePhone')}`, 0, '', spark([hist.rx, hist.tx], 10240, ['', 'b'])),
+    stat('battery', ovText('battery'), `${s.battery}<small>%</small>`, s.charging ? ovText('charging') : ovText('onBattery'), s.battery, level(s.battery, true)),
+    stat('memory', ovText('memory'), `${gb(s.ramTotalMb - s.ramFreeMb)}<small> / ${gb(s.ramTotalMb)} GB</small>`, `${gb(s.ramFreeMb)} GB free`, ram, level(ram)),
+    stat('disk', ovText('storage'), `${gb(s.storageTotalMb - s.storageFreeMb)}<small> / ${gb(s.storageTotalMb)} GB</small>`, `${gb(s.storageFreeMb)} GB free`, disk, level(disk)),
   ];
   const stats = $('#ovStats', el);
   if (stats.children.length !== tiles.length || stats.querySelector('.skeleton')) stats.innerHTML = tiles.join('');
@@ -4685,7 +4745,7 @@ function drawDashTools() {
   const tools = $('#ovTools'), tabs = $('#dashTabs'), list = prefs.dash.list;
   setHTML(tools, editing
     ? `<button class="btn sm" data-act="wAdd">${icon('plus')}Add widget</button><button class="btn ghost sm" data-act="dashReset">Reset</button><button class="btn primary sm" data-act="wDone">${icon('check')}Done</button>`
-    : `<button class="btn ghost sm" data-act="wEdit" title="Rearrange, resize and add widgets">${icon('grip')}Edit layout</button>`);
+    : `<button class="btn ghost sm" data-act="wEdit" title="Rearrange, resize and add widgets">${icon('grip')}${ovText('edit')}</button>`);
   tabs.hidden = list.length < 2 && !editing;
   setHTML(tabs, list.map(d => `<button type="button" role="tab" data-act="dashSwitch" data-id="${esc(d.id)}" aria-selected="${d.id === activeDash().id}">${esc(d.name)}</button>`).join('') + (editing && list.length < 8 ? `<button type="button" class="btn ghost sm" data-act="dashNew">${icon('plus')}New</button>` : ''));
 }
@@ -4707,6 +4767,11 @@ async function paintWidgets() {
 }
 async function renderOverview() {
   const d = await api('overview');
+  const overviewTitle = ovText('overview');
+  const overviewHeading = $('[data-view="overview"] h1');
+  if (overviewHeading) overviewHeading.textContent = overviewTitle;
+  const overviewNav = $('[data-tab="overview"]');
+  if (overviewNav) { overviewNav.title = overviewTitle; const label = $('.nav-label', overviewNav); if (label) label.textContent = overviewTitle; }
   ovData = d; noteJob(d.modules.job);
   const s = d.status, mt = s.metrics;
   $('#sideDevice').textContent = `${s.model} · Android ${s.android}`;
@@ -5461,11 +5526,12 @@ const CHG = {}, INP = {};
 const moduleSearchCopy = {
   en: {label: 'Search modules', empty: 'No matching modules'},
   'pt-BR': {label: 'Buscar módulos', empty: 'Nenhum módulo encontrado'},
+  ru: {label: 'Поиск модулей', empty: 'Модули не найдены'},
   ar: {label: 'البحث في الوحدات', empty: 'لا توجد وحدات مطابقة'},
 };
 const moduleSearchLocale = moduleConnectionLocale();
 const moduleSearchText = moduleSearchCopy[moduleSearchLocale];
-const directShareLabel = {en: 'Direct Share', 'pt-BR': 'Compartilhamento direto', ar: 'المشاركة المباشرة'}[moduleSearchLocale];
+const directShareLabel = {en: 'Direct Share', 'pt-BR': 'Compartilhamento direto', ru: 'Прямая отправка', ar: 'المشاركة المباشرة'}[moduleSearchLocale];
 const directShareLink = $('#directShareLink');
 directShareLink.lang = moduleSearchLocale;
 directShareLink.title = directShareLabel;

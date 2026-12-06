@@ -161,10 +161,11 @@
     <string name="lock_use_pin">Usar PIN</string>
 
     <string name="settings_language">Idioma</string>
-    <string name="settings_language_body">Idioma do app no celular. Inglês é o padrão; Português (Brasil) e العربية estão disponíveis em Configurações. O painel da web e as páginas de ajuda ainda estão em inglês.</string>
+    <string name="settings_language_body">Idioma do app no celular. Por padrão, ele acompanha o idioma do sistema. Русский, English, Português (Brasil) e العربية podem ser escolhidos em Configurações. A maioria das páginas do painel e da ajuda ainda está em inglês.</string>
     <string name="settings_language_follows">O padrão do sistema segue o celular (%1$s).</string>
     <string name="settings_language_system">Padrão do sistema</string>
     <string name="settings_language_english">English</string>
+    <string name="settings_language_russian">Русский</string>
     <string name="settings_language_portuguese">Português (Brasil)</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_display">Tela</string>
@@ -328,6 +329,20 @@
     <string name="settings_keys_private">Essa é uma chave privada. Cole a chave pública (.pub).</string>
     <string name="settings_keys_error">Não foi possível salvar as chaves SSH</string>
     <string name="settings_keys_saved">Chaves SSH salvas</string>
+    <string name="apps_jellyfin_description">Transmita seus filmes, séries e músicas para qualquer dispositivo.</string>
+    <string name="apps_qbittorrent_description">Cliente torrent para baixar e compartilhar arquivos na biblioteca de mídia.</string>
+    <string name="apps_aria2_description">Cliente torrent leve, que usa cerca de 10 MB de memória e não tem página web própria.</string>
+    <string name="apps_prowlarr_description">Reúne seus indexadores de torrents e os compartilha com Radarr e Sonarr.</string>
+    <string name="apps_radarr_description">Encontra, baixa e organiza filmes na sua biblioteca de mídia.</string>
+    <string name="apps_sonarr_description">Acompanha novos episódios, baixa-os e organiza por série e temporada.</string>
+    <string name="apps_seerr_description">Catálogo simples para descobrir filmes e séries e solicitar que sejam adicionados à biblioteca.</string>
+    <string name="apps_homeassistant_description">Central de automação residencial para dispositivos e serviços conectados.</string>
+    <string name="apps_immich_description">Faça backup de fotos e vídeos com os aplicativos móveis do Immich.</string>
+    <string name="apps_adguard_description">Bloqueia anúncios e rastreadores em toda a rede.</string>
+    <string name="apps_stalwart_description">Seu próprio servidor de e-mail com SMTP, IMAP, JMAP e painel de administração web.</string>
+    <string name="apps_syncthing_description">Sincroniza pastas entre este celular, seus computadores e outros celulares de forma direta e criptografada.</string>
+    <string name="apps_vaultwarden_description">Gerenciador de senhas compatível com Bitwarden e hospedado por você.</string>
+    <string name="apps_resource_summary">Memória %1$s · CPU %2$s</string>
     <string name="apps_search">Buscar apps</string>
     <string name="apps_no_matches">Nenhum app encontrado</string>
     <string name="apps_mosquitto_description">Broker MQTT para Home Assistant, Zigbee2MQTT e outros dispositivos de automação residencial.</string>

@@ -170,10 +170,11 @@
     <string name="lock_use_pin">Use PIN</string>
 
     <string name="settings_language">Language</string>
-    <string name="settings_language_body">Language for the phone app. English is selected by default; Português (Brasil) and العربية are available in Settings. The dashboard and help pages are still in English.</string>
+    <string name="settings_language_body">Language for the phone app. By default, the app follows the phone\'s system language. English, Русский, Português (Brasil) and العربية are available in Settings. Most dashboard pages and help pages are still in English.</string>
     <string name="settings_language_follows">System default follows the phone (%1$s).</string>
     <string name="settings_language_system">System default</string>
     <string name="settings_language_english">English</string>
+    <string name="settings_language_russian">Russian</string>
     <string name="settings_language_portuguese">Português (Brasil)</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_display">Display</string>
@@ -337,6 +338,20 @@
     <string name="settings_keys_private">That\'s a private key. Paste the public key (.pub) instead.</string>
     <string name="settings_keys_error">Couldn\'t save the SSH keys</string>
     <string name="settings_keys_saved">SSH keys saved</string>
+    <string name="apps_jellyfin_description">Stream your movies, shows and music to any device.</string>
+    <string name="apps_qbittorrent_description">Torrent client for downloading and seeding files in your media library.</string>
+    <string name="apps_aria2_description">Lightweight torrent client that uses about 10 MB of memory and has no web page of its own.</string>
+    <string name="apps_prowlarr_description">Keeps torrent indexers in one place and shares them with Radarr and Sonarr.</string>
+    <string name="apps_radarr_description">Finds, downloads and organizes movies for your media library.</string>
+    <string name="apps_sonarr_description">Tracks new TV episodes, downloads them and organizes them by show and season.</string>
+    <string name="apps_seerr_description">A friendly catalogue for discovering movies and shows and requesting them for your media library.</string>
+    <string name="apps_homeassistant_description">Home automation hub for connected devices and services.</string>
+    <string name="apps_immich_description">Back up photos and videos with the Immich mobile apps.</string>
+    <string name="apps_adguard_description">Blocks ads and trackers across your network.</string>
+    <string name="apps_stalwart_description">Your own email server with SMTP, IMAP, JMAP and a web admin panel.</string>
+    <string name="apps_syncthing_description">Synchronizes folders between this phone, your computers and other phones directly and with encryption.</string>
+    <string name="apps_vaultwarden_description">Self-hosted Bitwarden-compatible password manager.</string>
+    <string name="apps_resource_summary">Memory %1$s · CPU %2$s</string>
     <string name="apps_search">Search apps</string>
     <string name="apps_no_matches">No matching apps</string>
     <string name="apps_mosquitto_description">MQTT broker for Home Assistant, Zigbee2MQTT and other smart home devices.</string>

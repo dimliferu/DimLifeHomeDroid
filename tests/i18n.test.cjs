@@ -118,7 +118,10 @@ test("Russian app catalogue descriptions are wired into both app and dashboard",
   for (const id of ids) {
     assert.ok(russian.includes(`name="apps_${id}_description"`), `missing Russian description for ${id}`);
     assert.ok(activity.includes(`R.string.apps_${id}_description`), `Android app library does not use localized description for ${id}`);
-    assert.match(dashboard, new RegExp(`\\\\b${id}: \\\\{[\\\\s\\\\S]*?ru: \\\\{description:`), `dashboard has no Russian description for ${id}`);
+    const start = dashboard.indexOf(`  ${id}: {`);
+    const ru = dashboard.indexOf("ru: {description:", start);
+    const end = dashboard.indexOf("\n  },", start);
+    assert.ok(start >= 0 && ru > start && end > ru, `dashboard has no Russian description for ${id}`);
   }
   assert.ok(dashboard.includes("moduleResourceCopy"), "dashboard module resource labels are not localized");
 });

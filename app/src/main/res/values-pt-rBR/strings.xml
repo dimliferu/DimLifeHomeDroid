@@ -165,6 +165,7 @@
     <string name="settings_language_follows">O padrão do sistema segue o celular (%1$s).</string>
     <string name="settings_language_system">Padrão do sistema</string>
     <string name="settings_language_english">English</string>
+    <string name="settings_language_russian">Русский</string>
     <string name="settings_language_portuguese">Português (Brasil)</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_display">Tela</string>

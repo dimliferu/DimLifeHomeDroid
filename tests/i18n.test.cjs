@@ -238,6 +238,10 @@ test("website locale routes expose a scalable language selector", () => {
   assert.ok(englishHome.includes('href="/ru/" lang="ru"'));
   assert.ok(portugueseHome.includes('href="/ru/" lang="ru"'));
   assert.ok(russianHome.includes("Русский"));
+  const sitemap = read(path.join(root, "site/sitemap.xml"));
+  assert.ok(sitemap.includes("https://homedroid.seltiv.com/ru/"));
+  assert.ok(sitemap.includes("https://homedroid.seltiv.com/ru/faq/"));
+  assert.ok(sitemap.includes("https://homedroid.seltiv.com/ru/guides/getting-started/"));
   const englishFaq = read(path.join(root, "site/faq/index.html"));
   const portugueseFaq = read(path.join(root, "site/pt-br/faq/index.html"));
   assert.doesNotMatch(englishFaq, /Is Homedroid available in Portuguese/i);

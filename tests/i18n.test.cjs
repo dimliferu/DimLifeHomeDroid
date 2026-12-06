@@ -125,7 +125,7 @@ test("Russian Direct Share catalogue preserves every key and placeholder", () =>
   const en = catalogue("en", "'pt-BR'");
   const ru = catalogue("ru", "ar");
   assert.deepEqual([...ru.keys()].sort(), [...en.keys()].sort());
-  const placeholders = (value) => (value.match(/\\{[A-Za-z]+\\}/g) || []).sort();
+  const placeholders = (value) => (value.match(/\{[A-Za-z]+\}/g) || []).sort();
   for (const [key, value] of ru) {
     assert.deepEqual(placeholders(value), placeholders(en.get(key)), `${key} changed its placeholders`);
   }

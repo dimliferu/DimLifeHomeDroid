@@ -18,6 +18,7 @@
 ## Русская версия сайта
 
 - Главная: https://homedroid.seltiv.com/ru/
+- Первый запуск: https://homedroid.seltiv.com/ru/guides/getting-started/
 - Вопросы и ответы: https://homedroid.seltiv.com/ru/faq/
 
 ## Оригинальный проект

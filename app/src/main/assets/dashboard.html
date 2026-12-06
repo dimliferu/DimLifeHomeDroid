@@ -2378,11 +2378,13 @@ const localizedModules = {
   filex: {
     en: {description: 'Share files with links and file requests, manage accounts with per-folder access, and use WebDAV.', note: 'Indexing and thumbnail generation increase CPU use after large uploads.'},
     'pt-BR': {description: 'Compartilhe arquivos por links e solicitações, gerencie contas com acesso por pasta e use WebDAV.', note: 'A indexação e a criação de miniaturas aumentam o uso da CPU após envios grandes.'},
+    ru: {description: 'Обменивайтесь файлами и ссылками, создавайте запросы на загрузку, управляйте учётными записями с правами доступа к отдельным папкам и используйте WebDAV.', note: 'Индексация и создание миниатюр повышают нагрузку на процессор после загрузки большого количества файлов.'},
     ar: {description: 'شارك الملفات عبر الروابط والطلبات، وأدر الحسابات بصلاحيات لكل مجلد، واستخدم WebDAV.', note: 'تزداد حمولة المعالج أثناء الفهرسة وإنشاء الصور المصغّرة بعد رفع ملفات كبيرة.'},
   },
   minecraft: {
     en: {description: 'Host a Minecraft Java Edition server with Paper. Review the Minecraft EULA and set eula=true in the Minecraft folder under Files.', note: 'World generation raises CPU use. The Java heap is limited to 1 GB by default.'},
     'pt-BR': {description: 'Hospede um servidor de Minecraft Java Edition com Paper. Leia o EULA do Minecraft e defina eula=true na pasta Minecraft em Arquivos.', note: 'A geração do mundo aumenta o uso da CPU. Por padrão, o heap do Java é limitado a 1 GB.'},
+    ru: {description: 'Запустите сервер Minecraft Java Edition на базе Paper. Ознакомьтесь с лицензионным соглашением Minecraft и укажите eula=true в папке Minecraft в разделе «Файлы».', note: 'Генерация игрового мира повышает нагрузку на процессор. По умолчанию для Java выделяется не более 1 ГБ памяти.'},
     ar: {description: 'استضف خادم Minecraft Java Edition باستخدام Paper. راجع اتفاقية ترخيص Minecraft واضبط eula=true في مجلد Minecraft ضمن «الملفات».', note: 'يزداد استخدام المعالج عند إنشاء العوالم. الحد الافتراضي لذاكرة كومة Java هو 1 GB.'},
   },
 };
@@ -5462,11 +5464,12 @@ const CHG = {}, INP = {};
 const moduleSearchCopy = {
   en: {label: 'Search modules', empty: 'No matching modules'},
   'pt-BR': {label: 'Buscar módulos', empty: 'Nenhum módulo encontrado'},
+  ru: {label: 'Поиск модулей', empty: 'Модули не найдены'},
   ar: {label: 'البحث في الوحدات', empty: 'لا توجد وحدات مطابقة'},
 };
 const moduleSearchLocale = moduleConnectionLocale();
 const moduleSearchText = moduleSearchCopy[moduleSearchLocale];
-const directShareLabel = {en: 'Direct Share', 'pt-BR': 'Compartilhamento direto', ar: 'المشاركة المباشرة'}[moduleSearchLocale];
+const directShareLabel = {en: 'Direct Share', 'pt-BR': 'Compartilhamento direto', ru: 'Прямая отправка', ar: 'المشاركة المباشرة'}[moduleSearchLocale];
 const directShareLink = $('#directShareLink');
 directShareLink.lang = moduleSearchLocale;
 directShareLink.title = directShareLabel;

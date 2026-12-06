@@ -223,6 +223,8 @@ test("website locale routes expose a scalable language selector", () => {
     ["site/pt-br/faq/index.html", 'lang="pt-BR"', 'href="/faq/"'],
     ["site/ru/index.html", 'lang="ru"', 'href="/"'],
     ["site/ru/faq/index.html", 'lang="ru"', 'href="/faq/"'],
+    ["site/guides/getting-started/index.html", 'lang="en"', 'href="/ru/guides/getting-started/"'],
+    ["site/ru/guides/getting-started/index.html", 'lang="ru"', 'href="/guides/getting-started/"'],
   ];
   for (const [file, language, alternate] of pages) {
     const html = read(path.join(root, file));

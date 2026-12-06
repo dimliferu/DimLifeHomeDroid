@@ -2307,11 +2307,11 @@ function dashboardLocale() {
   return /^ru(?:-|$)/i.test(language) ? 'ru' : /^pt(?:-|$)/i.test(language) ? 'pt-BR' : /^ar(?:-|$)/i.test(language) ? 'ar' : 'en';
 }
 const overviewCopy = {
-  ru: {edit:'Изменить расположение',attention:'Некоторые службы требуют внимания',online:'Домашний сервер работает',services:'служб запущено',manage:'Управление службами',cpu:'Загрузка ЦП',temperature:'Температура',battery:'Аккумулятор',network:'Сеть',memory:'Использование памяти',storage:'Использование хранилища',cpuServers:'Серверы HomeDroid · ядер: ',cpuBattery:'Аккумулятор',cpuLabel:'ЦП',normal:'норма',hot:'перегрев',upload:'отдача',wholePhone:'весь телефон',charging:'Заряжается',onBattery:'От аккумулятора'},
-  'pt-BR': {edit:'Editar layout',attention:'Alguns serviços precisam de atenção',online:'Seu servidor doméstico está online',services:'serviços em execução',manage:'Gerenciar serviços',cpu:'Uso da CPU',temperature:'Temperatura',battery:'Bateria',network:'Rede',memory:'Uso da memória',storage:'Uso do armazenamento',cpuServers:'Servidores Homedroid · núcleos: ',cpuBattery:'Bateria',cpuLabel:'CPU',normal:'normal',hot:'superaquecimento',upload:'upload',wholePhone:'telefone inteiro',charging:'Carregando',onBattery:'Na bateria'},
-  ar: {edit:'تعديل التخطيط',attention:'بعض الخدمات تتطلب الانتباه',online:'الخادم المنزلي متصل',services:'خدمات قيد التشغيل',manage:'إدارة الخدمات',cpu:'استخدام المعالج',temperature:'درجة الحرارة',battery:'البطارية',network:'الشبكة',memory:'استخدام الذاكرة',storage:'استخدام التخزين',cpuServers:'خوادم Homedroid · الأنوية: ',cpuBattery:'البطارية',cpuLabel:'المعالج',normal:'طبيعي',hot:'ارتفاع الحرارة',upload:'رفع',wholePhone:'الهاتف بالكامل',charging:'قيد الشحن',onBattery:'على البطارية'}
+  ru: {overview:'Обзор',edit:'Изменить расположение',attention:'Некоторые службы требуют внимания',online:'Домашний сервер работает',services:'служб запущено',manage:'Управление службами',cpu:'Загрузка ЦП',temperature:'Температура',battery:'Аккумулятор',network:'Сеть',memory:'Использование памяти',storage:'Использование хранилища',cpuServers:'Серверы HomeDroid · ядер: ',cpuBattery:'Аккумулятор',cpuLabel:'ЦП',normal:'норма',hot:'перегрев',upload:'отдача',wholePhone:'весь телефон',charging:'Заряжается',onBattery:'От аккумулятора'},
+  'pt-BR': {overview:'Visão geral',edit:'Editar layout',attention:'Alguns serviços precisam de atenção',online:'Seu servidor doméstico está online',services:'serviços em execução',manage:'Gerenciar serviços',cpu:'Uso da CPU',temperature:'Temperatura',battery:'Bateria',network:'Rede',memory:'Uso da memória',storage:'Uso do armazenamento',cpuServers:'Servidores Homedroid · núcleos: ',cpuBattery:'Bateria',cpuLabel:'CPU',normal:'normal',hot:'superaquecimento',upload:'upload',wholePhone:'telefone inteiro',charging:'Carregando',onBattery:'Na bateria'},
+  ar: {overview:'نظرة عامة',edit:'تعديل التخطيط',attention:'بعض الخدمات تتطلب الانتباه',online:'الخادم المنزلي متصل',services:'خدمات قيد التشغيل',manage:'إدارة الخدمات',cpu:'استخدام المعالج',temperature:'درجة الحرارة',battery:'البطارية',network:'الشبكة',memory:'استخدام الذاكرة',storage:'استخدام التخزين',cpuServers:'خوادم Homedroid · الأنوية: ',cpuBattery:'البطارية',cpuLabel:'المعالج',normal:'طبيعي',hot:'ارتفاع الحرارة',upload:'رفع',wholePhone:'الهاتف بالكامل',charging:'قيد الشحن',onBattery:'على البطارية'}
 };
-function ovText(key) { const c = overviewCopy[dashboardLocale()] || {}; const en = {attention:'Some services need attention',online:'Your home server is online',services:'services running',manage:'Manage services',cpu:'CPU load',temperature:'Temperature',battery:'Battery',network:'Network',memory:'Memory in use',storage:'Storage in use',cpuServers:"Homedroid's servers · ",cpuBattery:'Battery',cpuLabel:'CPU',normal:'normal',hot:'too hot',upload:'upload',wholePhone:'whole phone',charging:'Charging',onBattery:'On battery',edit:'Edit layout'}; return c[key] || en[key] || key; }
+function ovText(key) { const c = overviewCopy[dashboardLocale()] || {}; const en = {overview:'Overview',attention:'Some services need attention',online:'Your home server is online',services:'services running',manage:'Manage services',cpu:'CPU load',temperature:'Temperature',battery:'Battery',network:'Network',memory:'Memory in use',storage:'Storage in use',cpuServers:"Homedroid's servers · ",cpuBattery:'Battery',cpuLabel:'CPU',normal:'normal',hot:'too hot',upload:'upload',wholePhone:'whole phone',charging:'Charging',onBattery:'On battery',edit:'Edit layout'}; return c[key] || en[key] || key; }
 function stat(ic, k, v, sub, pct, cls, graph) {
   return `<div class="card stat"><div class="k">${icon(ic)}${k}</div><div class="v">${v}</div>
     ${graph || `<div class="meter ${cls}"><i style="width:${Math.max(2, Math.min(100, pct))}%"></i></div>`}<div class="s">${sub}</div></div>`;
@@ -4767,6 +4767,11 @@ async function paintWidgets() {
 }
 async function renderOverview() {
   const d = await api('overview');
+  const overviewTitle = ovText('overview');
+  const overviewHeading = $('[data-view="overview"] h1');
+  if (overviewHeading) overviewHeading.textContent = overviewTitle;
+  const overviewNav = $('[data-tab="overview"]');
+  if (overviewNav) { overviewNav.title = overviewTitle; const label = $('.nav-label', overviewNav); if (label) label.textContent = overviewTitle; }
   ovData = d; noteJob(d.modules.job);
   const s = d.status, mt = s.metrics;
   $('#sideDevice').textContent = `${s.model} · Android ${s.android}`;

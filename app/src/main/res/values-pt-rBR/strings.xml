@@ -342,6 +342,7 @@
     <string name="apps_stalwart_description">Seu próprio servidor de e-mail com SMTP, IMAP, JMAP e painel de administração web.</string>
     <string name="apps_syncthing_description">Sincroniza pastas entre este celular, seus computadores e outros celulares de forma direta e criptografada.</string>
     <string name="apps_vaultwarden_description">Gerenciador de senhas compatível com Bitwarden e hospedado por você.</string>
+    <string name="apps_resource_summary">Memória %1$s · CPU %2$s</string>
     <string name="apps_search">Buscar apps</string>
     <string name="apps_no_matches">Nenhum app encontrado</string>
     <string name="apps_mosquitto_description">Broker MQTT para Home Assistant, Zigbee2MQTT e outros dispositivos de automação residencial.</string>

@@ -299,6 +299,7 @@
     <string name="apps_stalwart_description">Ваш собственный почтовый сервер с поддержкой SMTP, IMAP, JMAP и веб-панелью администратора.</string>
     <string name="apps_syncthing_description">Синхронизирует папки между этим телефоном, компьютерами и другими телефонами напрямую и с шифрованием.</string>
     <string name="apps_vaultwarden_description">Самостоятельно размещаемый менеджер паролей, совместимый с Bitwarden.</string>
+    <string name="apps_resource_summary">Память %1$s · ЦП %2$s</string>
     <string name="apps_search">Поиск приложений</string>
     <string name="apps_no_matches">Подходящие приложения не найдены</string>
     <string name="apps_mosquitto_description">Брокер MQTT для Home Assistant, Zigbee2MQTT и других устройств умного дома.</string>

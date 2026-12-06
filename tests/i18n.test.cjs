@@ -154,6 +154,7 @@ test("language preference only offers shipped catalogues", () => {
   assert.match(core, /const val DEFAULT = SYSTEM/);\n  assert.match(core, /const val RUSSIAN = "ru"/);
   assert.match(config, /prefs\.getString\("language", LocaleCore\.DEFAULT\)/);
   assert.ok(fs.existsSync(PT), "values-pt-rBR/strings.xml is missing");
+  assert.ok(fs.existsSync(RU), "values-ru/strings.xml is missing");
   assert.ok(fs.existsSync(AR), "values-ar/strings.xml is missing");
 });
 

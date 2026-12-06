@@ -7,6 +7,8 @@
 
 # Homedroid: turn an old Android phone into a home server
 
+> Русская версия и статус форка DimLife: [README_RU.md](README_RU.md). Русская локализация находится в разработке.
+
 [![Release](https://img.shields.io/github/v/release/sudiptacmd/homedroid?include_prereleases&label=release&color=2ea043)](https://github.com/sudiptacmd/homedroid/releases)
 [![Build](https://img.shields.io/github/actions/workflow/status/sudiptacmd/homedroid/build.yml?branch=main)](https://github.com/sudiptacmd/homedroid/actions/workflows/build.yml)
 [![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-3ddc84)](LICENSE)
